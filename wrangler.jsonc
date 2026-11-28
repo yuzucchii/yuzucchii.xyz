@@ -9,7 +9,14 @@
 		"not_found_handling": "404-page",
 		// /portfolio is served from portfolio.html; /portfolio/ and /portfolio.html redirect to /portfolio.
 		"html_handling": "auto-trailing-slash"
-	}
-	// To serve the site on its domain (the zone must be on this Cloudflare account), add:
-	// "routes": [{ "pattern": "yuzucchii.xyz", "custom_domain": true }]
+	},
+	// Keep the workers.dev address on, so the site stays reachable while the domain is set up.
+	// Served only on the domains below; no workers.dev address or preview URLs.
+	"workers_dev": false,
+	"preview_urls": false,
+	// The site's domains, attached as Custom Domains on the yuzucchii.xyz zone (it must be in this Worker's account).
+	"routes": [
+		{ "pattern": "yuzucchii.xyz", "zone_name": "yuzucchii.xyz", "custom_domain": true },
+		{ "pattern": "www.yuzucchii.xyz", "zone_name": "yuzucchii.xyz", "custom_domain": true }
+	]
 }
