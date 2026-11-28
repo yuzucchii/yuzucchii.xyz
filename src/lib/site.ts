@@ -13,12 +13,17 @@ export const LINKS = {
 	sponsor: 'https://github.com/sponsors/yuzudev',
 	email: 'me@yuzucchii.xyz',
 	duvet: 'https://duvet.chat',
+	duvetDownload: 'https://duvet.chat/download',
 	duvetSource: 'https://github.com/duvetchat',
-	seyfert: 'https://github.com/tiramisulabs/seyfert'
+	seyfert: 'https://github.com/tiramisulabs/seyfert',
+	x: 'https://x.com/_yuzucchii'
 } as const;
 
-/** Copied by the button on /contact. Placeholder until there's a real ID to show. */
-export const DUVET_ID = '[your Duvet user ID]';
+/**
+ * The Duvet user ID, shown and copied on /contact. Its Duvet code's dots, src/lib/duvet-code.ts, are drawn from it by
+ * `bun run duvet-code`: run that again when it changes.
+ */
+export const DUVET_ID = '01a1568a-f979-7cfb-b09c-1087b3443a99';
 
 /** The Open Graph and Twitter card image, 1200×630. */
 export const SHARE_IMAGE = {

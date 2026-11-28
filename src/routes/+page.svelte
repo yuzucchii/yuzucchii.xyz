@@ -19,7 +19,7 @@
 				name: SITE_NAME,
 				url: absolute('/'),
 				image: absolute('/images/avatar-192.jpg'),
-				sameAs: [LINKS.github]
+				sameAs: [LINKS.github, LINKS.x]
 			},
 			{
 				'@type': 'Organization',
@@ -132,12 +132,8 @@
 			<dd class="body">2018</dd>
 			<dt class="label">Works on</dt>
 			<dd class="body">MacOS</dd>
-			<dt class="label">Listens to</dt>
-			<dd class="body">bôa, [and more you love]</dd>
 			<dt class="label">Speaks</dt>
-			<dd class="body">[your languages]</dd>
-			<dt class="label">Off screen</dt>
-			<dd class="body">[what you do away from the computer]</dd>
+			<dd class="body">Spanish and English</dd>
 		</dl>
 	</div>
 </section>
@@ -146,7 +142,7 @@
 	<div class="band">
 		<div class="band-text">
 			<h2 class="title" id="reach-title">The fastest way to reach me is Duvet.</h2>
-			<p class="small">Copy my code from your phone, or open it here.</p>
+			<p class="small">Scan my code with Duvet on your phone, or copy my ID.</p>
 		</div>
 		<a class="yz-button yz-button--secondary" href="/contact"
 			>My Duvet card<svg class="yz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"></path></svg

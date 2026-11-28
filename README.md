@@ -35,9 +35,13 @@ Pages read their theme from `data-theme` on `<html>`. A small script in `src/app
 
 The same script also remakes the avatar sizes, the favicons, Duvet's icon (from `../desktop-electrobun/icon.iconset/`, or `DUVET_ICON=…`) and the Open Graph image, `static/images/og.jpg` (the dark chat screenshot cropped to 1200×630).
 
+## The Duvet code on /contact
+
+The code on /contact is the Duvet code of `DUVET_ID` (`src/lib/site.ts`): the QR Duvet's apps show for a person, which holds their user ID and nothing else, drawn as the apps draw it (square dots in ink, eyes in Duvet's violet, the centre cleared for the avatar). A friend scans it with Duvet on their phone: Friends, then the scan button. Its dots are in `src/lib/duvet-code.ts`, which `bun run duvet-code` writes: run it after changing the ID. Its colours are the tokens `--duvet-qr-ink` and `--duvet-qr-eye`.
+
 ## Add a post
 
-1. Add it to `src/lib/posts.ts`, without `sample`:
+1. Add it to `all` in `src/lib/posts.ts`:
 
    ```ts
    { slug: 'why-duvet', title: "Why I'm building Duvet", summary: 'What Duvet is for, and what it will never do.', date: '2026-12-01' },
@@ -59,9 +63,9 @@ The same script also remakes the avatar sizes, the favicons, Duvet's icon (from 
    </PostPage>
    ```
 
-3. Build. The post is listed on `/blog` and lands in `/rss.xml`, `/sitemap.xml` and `/llms.txt`, which leave samples out.
+3. Build. The post is listed on `/blog` and lands in `/rss.xml`, `/sitemap.xml` and `/llms.txt`.
 
-The three posts on `/blog` are the design's samples (`sample: true`): they're listed as designed and link to anchors on the same page. Delete their entries when real posts replace them.
+No post is published yet: `/blog` says so until the first one is added. The build fails on a link to an anchor that doesn't exist.
 
 ## Deploy to Cloudflare
 
@@ -91,19 +95,11 @@ In the Cloudflare dashboard, Workers & Pages, create a Pages project from the Gi
 
 Pages serves `build/404.html` for unknown paths with a 404 status, serves `/portfolio` from `portfolio.html`, and reads `_headers`. Add yuzucchii.xyz under the project's Custom domains. The footer shows the commit Pages built (from git, or `CF_PAGES_COMMIT_SHA`).
 
-## Placeholders still in the copy
+## Numbers to refresh by hand
 
-Kept exactly as in the approved designs, to be replaced with real text:
+Dated 28 Nov 2026 in the copy: 335,874 lines of code, 333 GitHub stars, 3,216 npm installs (21–27 Nov 2026).
 
-- About: Listens to "bôa, [and more you love]"; Speaks "[your languages]"; Off screen "[what you do away from the computer]".
-- Portfolio, Duvet: the "People on Duvet" stat, "[N]" with source "[Source and date]"; Who uses it, "[Who uses Duvet today, in a line or two.]".
-- Portfolio, Seyfert: "[Who builds on Seyfert, in one line.]" at the start of the second summary.
-- Contact: "[Another network]", which links to `#other`; "[your Duvet user ID]", shown and copied by the button (`DUVET_ID` in `src/lib/site.ts`).
-- Contact: the QR code and "Open in Duvet" point at `https://duvet.chat/@yuzucchii`, a stand-in, since Duvet has no profile links yet. The code is the design's own (level H, it scans); a new link needs a new code in `src/lib/components/DuvetCard.svelte`.
-- Blog: the three sample posts (see above).
-- Numbers to refresh by hand, dated 28 Nov 2026 in the copy: 335,874 lines of code, 333 GitHub stars, 3,216 npm installs (21–27 Nov 2026).
-
-Until the sample posts and `#other` go, the build warns that their anchors don't exist; that's expected.
+No placeholder is left in the copy. Left out on purpose, for now: the "Listens to" and "Off screen" lines of About's short version, and the "People on Duvet" stat.
 
 ## Not in the approved designs
 

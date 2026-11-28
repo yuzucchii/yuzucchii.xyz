@@ -1,15 +1,15 @@
-import { publishedPosts } from '$lib/posts';
+import { posts } from '$lib/posts';
 import { absolute } from '$lib/site';
 
 export const prerender = true;
 
 const PAGES = ['/', '/portfolio', '/blog', '/contact'];
 
-/** Every indexable page: the four pages and the real posts (samples have no page). */
+/** Every indexable page: the four pages and the posts. */
 export function GET(): Response {
 	const urls = [
 		...PAGES.map((path) => `\t<url>\n\t\t<loc>${absolute(path)}</loc>\n\t</url>`),
-		...publishedPosts.map(
+		...posts.map(
 			(post) =>
 				`\t<url>\n\t\t<loc>${absolute(`/blog/${post.slug}`)}</loc>\n\t\t<lastmod>${post.date}</lastmod>\n\t</url>`
 		)

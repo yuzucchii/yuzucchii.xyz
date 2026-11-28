@@ -23,7 +23,8 @@
   --duvet: #8b6cff;
   --duvet-text: #b3a6ff;
   --duvet-tint: rgba(139, 108, 255, 0.16);
-  --duvet-qr-ink: #401d8e;
+  --duvet-qr-ink: #15172b;
+  --duvet-qr-eye: #5048b0;
   --duvet-qr-plate: #ffffff;
   --shadow-rim: inset 0 1px 0 rgba(231, 231, 222, 0.08);
   --shadow-float: inset 0 1px 0 rgba(231, 231, 222, 0.10), 0 24px 64px -24px rgba(0, 0, 0, 0.80);

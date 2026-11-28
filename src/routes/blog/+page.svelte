@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Seo from '$lib/components/Seo.svelte';
 	import { formatDay } from '$lib/dates';
-	import { postHref, posts } from '$lib/posts';
+	import { posts } from '$lib/posts';
 </script>
 
 <Seo
@@ -18,17 +18,21 @@
 
 <section class="wrap" aria-label="Posts">
 	<div class="list">
-		<ul class="yz-posts">
-			{#each posts as post (post.slug)}
-				<li>
-					<a class="yz-post__link" href={postHref(post)}>
-						<span class="yz-post__date data">{formatDay(post.date)}</span>
-						<span class="yz-post__title title">{post.title}</span>
-						<span class="yz-post__summary">{post.summary}</span>
-					</a>
-				</li>
-			{/each}
-		</ul>
+		{#if posts.length}
+			<ul class="yz-posts">
+				{#each posts as post (post.slug)}
+					<li>
+						<a class="yz-post__link" href="/blog/{post.slug}">
+							<span class="yz-post__date data">{formatDay(post.date)}</span>
+							<span class="yz-post__title title">{post.title}</span>
+							<span class="yz-post__summary">{post.summary}</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+		{:else}
+			<p class="empty body">Nothing published yet. The first post is on its way.</p>
+		{/if}
 		<p class="follow small" style="margin: 0;">
 			<a class="yz-link yz-link--muted" href="/rss.xml">Follow along with RSS</a>
 		</p>
@@ -41,6 +45,7 @@
 	.intro h1 { color: var(--ink); }
 	.intro p { max-width: var(--size-measure); color: var(--ink-muted); }
 	.list { max-width: 880px; padding-top: var(--space-64); }
+	.empty { margin: 0; color: var(--ink-muted); }
 	.follow { padding-top: var(--space-32); }
 	@media (max-width: 639px) {
 	  .intro { padding-top: var(--space-64); }

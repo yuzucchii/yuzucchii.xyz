@@ -14,8 +14,7 @@
 		<p class="label" style="color: var(--ink-muted); text-transform: uppercase;">Contact</p>
 		<h1 class="display" id="page-title">Talk to me on Duvet.</h1>
 		<p class="lead">
-			It's the platform I built, so it's where I answer first. Scan the code with your phone's camera, or open it on
-			this device.
+			It's the platform I built, so it's where I answer first. Scan my code with Duvet on your phone, or add my ID.
 		</p>
 		<div class="elsewhere">
 			<p class="label" style="margin: 0; color: var(--ink-muted); text-transform: uppercase;">Elsewhere</p>
@@ -23,7 +22,7 @@
 				<li><a class="yz-link yz-link--muted" href="https://github.com/yuzudev">GitHub</a></li>
 				<li><a class="yz-link yz-link--muted" href="mailto:me@yuzucchii.xyz">me@yuzucchii.xyz</a></li>
 				<li><a class="yz-link yz-link--muted" href="https://github.com/sponsors/yuzudev">Sponsor on GitHub</a></li>
-				<li><a class="yz-link yz-link--muted" href="#other">[Another network]</a></li>
+				<li><a class="yz-link yz-link--muted" href="https://x.com/_yuzucchii">X (Twitter)</a></li>
 			</ul>
 		</div>
 	</div>

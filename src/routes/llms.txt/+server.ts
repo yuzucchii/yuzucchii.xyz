@@ -1,19 +1,19 @@
 import { formatDay } from '$lib/dates';
-import { publishedPosts } from '$lib/posts';
+import { posts } from '$lib/posts';
 import { LINKS, absolute } from '$lib/site';
 
 export const prerender = true;
 
 /**
  * A plain-text summary for language models (https://llmstxt.org), written from the pages' copy.
- * Placeholders stay out of it, and so do numbers that move (stars, installs, lines of code).
+ * Numbers that move (stars, installs, lines of code) stay out of it.
  */
 export function GET(): Response {
-	const writing = publishedPosts.length
+	const writing = posts.length
 		? [
 				'## Writing',
 				'',
-				...publishedPosts.map(
+				...posts.map(
 					(post) => `- [${post.title}](${absolute(`/blog/${post.slug}`)}): ${post.summary} (${formatDay(post.date)})`
 				),
 				''
@@ -46,6 +46,8 @@ export function GET(): Response {
 		'',
 		`- [GitHub](${LINKS.github})`,
 		`- [Sponsor on GitHub](${LINKS.sponsor})`,
+		`- [X](${LINKS.x})`,
+		`- [Download Duvet](${LINKS.duvetDownload})`,
 		`- [Email](mailto:${LINKS.email})`,
 		`- [RSS feed](${absolute('/rss.xml')})`,
 		`- [Sitemap](${absolute('/sitemap.xml')})`,

@@ -55,11 +55,6 @@
 				<dd class="yz-stat__value figure">335,874</dd>
 				<dd class="yz-stat__source">Six repositories, 28 Nov 2026</dd>
 			</div>
-			<div class="yz-stat">
-				<dt class="yz-stat__label label">People on Duvet</dt>
-				<dd class="yz-stat__value figure">[N]</dd>
-				<dd class="yz-stat__source">[Source and date]</dd>
-			</div>
 		</dl>
 
 		<dl class="details">
@@ -90,7 +85,7 @@
 			</div>
 			<div class="detail">
 				<dt class="label">Who uses it</dt>
-				<dd class="body">[Who uses Duvet today, in a line or two.]</dd>
+				<dd class="body">Friend groups and small communities who wanted a calmer place to talk.</dd>
 			</div>
 			<div class="detail">
 				<dt class="label">How it's funded</dt>
@@ -118,6 +113,10 @@
 					>Open Duvet<svg class="yz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"></path></svg
 					></a
 				>
+				<a class="yz-button yz-button--ghost" href="https://duvet.chat/download"
+					>Download<svg class="yz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"></path></svg
+					></a
+				>
 				<a class="yz-button yz-button--ghost" href="https://github.com/duvetchat"
 					>Source<svg class="yz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"></path></svg
 					></a
@@ -140,8 +139,8 @@
 							default, scalable by design.
 						</p>
 						<p class="yz-project__summary body">
-							[Who builds on Seyfert, in one line.] It earns through donations and through my private consulting for bot
-							developers.
+							Developers build Discord bots on it, from weekend projects to bots in thousands of servers. It earns through
+							donations and through my private consulting for bot developers.
 						</p>
 					</div>
 					<div class="seyfert-side">
@@ -227,8 +226,8 @@
 	}
 
 	/* Not in the approved design: between about 740px and 1060px wide, "335,874" is wider than the
-	   Stat component's 11rem column and runs into "[N]". A 14rem minimum keeps the approved four
-	   columns at 1440px and drops to three or two columns in between. */
+	   Stat component's 11rem column and runs into the stat beside it. A 14rem minimum keeps the stats
+	   in one row at 1440px and drops to two columns in between. */
 	@media (min-width: 640px) {
 	  .duvet .yz-stats { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 	}

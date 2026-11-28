@@ -523,6 +523,7 @@
 }
 .yz-duvet-card__brand { display: inline-flex; align-items: center; gap: var(--space-8); margin: 0; color: var(--duvet-text); text-transform: uppercase; }
 .yz-duvet-card__icon { flex: none; width: calc(var(--size-icon) + var(--space-4)); height: calc(var(--size-icon) + var(--space-4)); }
+/* The code's dots are ink and its eyes Duvet's violet, on a plate that's white in both themes. */
 .yz-qr {
   position: relative;
   box-sizing: content-box;
@@ -533,9 +534,9 @@
   background: var(--duvet-qr-plate);
 }
 .yz-qr__code { display: block; width: 100%; height: 100%; }
-.yz-qr__dot { fill: var(--duvet-qr-ink); rx: calc(var(--radius-tag) / 2); }
+.yz-qr__dot { fill: var(--duvet-qr-ink); }
 .yz-qr__eye,
-.yz-qr__eye-pupil { fill: var(--duvet-qr-ink); }
+.yz-qr__eye-pupil { fill: var(--duvet-qr-eye); }
 .yz-qr__eye { rx: var(--radius-card); }
 .yz-qr__eye-hole { fill: var(--duvet-qr-plate); rx: var(--radius-control); }
 .yz-qr__eye-pupil { rx: var(--radius-control); }

@@ -1,14 +1,14 @@
 import { BUILD_TIME } from '$lib/build';
 import { rfc822 } from '$lib/dates';
-import { publishedPosts } from '$lib/posts';
+import { posts } from '$lib/posts';
 import { SITE_NAME, absolute } from '$lib/site';
 import { xml } from '$lib/xml';
 
 export const prerender = true;
 
-/** The blog's RSS 2.0 feed: real posts only, never the samples. */
+/** The blog's RSS 2.0 feed. */
 export function GET(): Response {
-	const items = publishedPosts.map((post) => {
+	const items = posts.map((post) => {
 		const url = absolute(`/blog/${post.slug}`);
 		return [
 			'\t\t<item>',

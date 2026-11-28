@@ -15,9 +15,7 @@ const config = {
 		// Inline all CSS into each page: no stylesheet request before first paint.
 		inlineStyleThreshold: Infinity,
 		prerender: {
-			entries: ['*', '/404', '/llms.txt', '/rss.xml', '/sitemap.xml'],
-			// The sample posts and the "[Another network]" placeholder link to anchors that don't exist yet.
-			handleMissingId: 'warn'
+			entries: ['*', '/404', '/llms.txt', '/rss.xml', '/sitemap.xml']
 		}
 	}
 };
