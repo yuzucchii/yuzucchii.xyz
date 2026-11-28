@@ -1,0 +1,14 @@
+/* Rules every approved page repeats in its own <style>, kept here once. Load after components.css.
+   Each page's own rules live in that page's <style> block. */
+
+body { margin: 0; background: var(--ground); }
+a { color: inherit; }
+.wrap { box-sizing: border-box; width: 100%; max-width: calc(var(--size-page) + 2 * var(--space-32)); margin: 0 auto; padding: 0 var(--space-32); }
+.spacer { height: var(--space-128); }
+@media (max-width: 639px) {
+  .wrap { padding: 0 var(--space-16); }
+}
+
+/* Native scrollbars and form controls follow the theme on <html>. */
+:root { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }

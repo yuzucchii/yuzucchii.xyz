@@ -1,0 +1,5 @@
+[install]
+# `bun add` writes exact versions, never ranges.
+exact = true
+# Only install versions published at least 14 days ago (14 × 86,400 s), transitive ones included.
+minimumReleaseAge = 1209600

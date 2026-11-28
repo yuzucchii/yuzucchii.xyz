@@ -1,0 +1,56 @@
+import { formatDay } from '$lib/dates';
+import { publishedPosts } from '$lib/posts';
+import { LINKS, absolute } from '$lib/site';
+
+export const prerender = true;
+
+/**
+ * A plain-text summary for language models (https://llmstxt.org), written from the pages' copy.
+ * Placeholders stay out of it, and so do numbers that move (stars, installs, lines of code).
+ */
+export function GET(): Response {
+	const writing = publishedPosts.length
+		? [
+				'## Writing',
+				'',
+				...publishedPosts.map(
+					(post) => `- [${post.title}](${absolute(`/blog/${post.slug}`)}): ${post.summary} (${formatDay(post.date)})`
+				),
+				''
+			]
+		: [];
+
+	const body = [
+		'# yuzucchii',
+		'',
+		'> yuzucchii is a developer from Colombia who has been writing software since 2018: founder and active developer of Duvet, a chat platform for communities, and creator and former owner of Seyfert, a TypeScript framework for Discord bots.',
+		'',
+		"What yuzucchii cares about most is how software looks and feels: the type, the spacing, and the way it answers when you use it. Every screen of Duvet is yuzucchii's design. Based in Colombia (UTC−5), working on macOS.",
+		'',
+		'## Projects',
+		'',
+		`- [Duvet](${LINKS.duvet}): a chat platform for communities: spaces with text and voice rooms, direct messages, groups and calls, with the same app on desktop, phones and the web. Role: founder and active developer; yuzucchii designed every screen of it and writes its code. Funded by investors from day one: €2,000 raised before launch. Under the hood: a Go API and gateway with its own voice server, a Flutter app for phones and an Electrobun app for the desktop, kept feature for feature. Named after "Duvet" by bôa. Source: ${LINKS.duvetSource}`,
+		`- [Seyfert](${LINKS.seyfert}): a TypeScript framework for Discord bots, created in June 2022, with an architecture that is easy by default and scalable by design. Role: creator and former owner. Other developers still build on it; it earns through donations and through private consulting for bot developers.`,
+		'',
+		"Languages yuzucchii has shipped in: TypeScript, Dart, Svelte, Gleam, Go, Zig and Haskell.",
+		'',
+		'## Pages',
+		'',
+		`- [About](${absolute('/')}): principles, the story so far, and the short version.`,
+		`- [Portfolio](${absolute('/portfolio')}): Duvet and Seyfert, with screens, numbers and the stack.`,
+		`- [Blog](${absolute('/blog')}): writing on software, design and Duvet.`,
+		`- [Contact](${absolute('/contact')}): Duvet is the fastest way to reach yuzucchii; the page has the Duvet card.`,
+		'',
+		...writing,
+		'## Links',
+		'',
+		`- [GitHub](${LINKS.github})`,
+		`- [Sponsor on GitHub](${LINKS.sponsor})`,
+		`- [Email](mailto:${LINKS.email})`,
+		`- [RSS feed](${absolute('/rss.xml')})`,
+		`- [Sitemap](${absolute('/sitemap.xml')})`,
+		''
+	].join('\n');
+
+	return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}

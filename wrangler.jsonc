@@ -1,0 +1,15 @@
+// Cloudflare Workers with static assets only: no Worker script, just the files in build/.
+// Deploy: `bun run build`, then `bunx wrangler deploy`. See README.md.
+{
+	"name": "yuzucchii-xyz",
+	"compatibility_date": "2026-11-01",
+	"assets": {
+		"directory": "./build",
+		// Any path without a file gets build/404.html, with a 404 status.
+		"not_found_handling": "404-page",
+		// /portfolio is served from portfolio.html; /portfolio/ and /portfolio.html redirect to /portfolio.
+		"html_handling": "auto-trailing-slash"
+	}
+	// To serve the site on its domain (the zone must be on this Cloudflare account), add:
+	// "routes": [{ "pattern": "yuzucchii.xyz", "custom_domain": true }]
+}

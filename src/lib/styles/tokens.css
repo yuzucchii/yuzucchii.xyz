@@ -1,0 +1,104 @@
+/* yuzucchii tokens for this canvas, compiled from the design system's tokens.json on 28 Nov 2026 */
+:root, [data-theme="dark"] {
+  --ground: #110e09;
+  --ground-sunk: #0a0805;
+  --surface: #19160f;
+  --surface-raised: #211e17;
+  --glass: rgba(17, 14, 9, 0.76);
+  --glass-edge: rgba(231, 231, 222, 0.10);
+  --ink: #e7e7de;
+  --ink-muted: #9e9c8f;
+  --line: rgba(231, 231, 222, 0.10);
+  --line-strong: rgba(231, 231, 222, 0.18);
+  --fill-hover: rgba(231, 231, 222, 0.06);
+  --fill-press: rgba(231, 231, 222, 0.10);
+  --lime: #bdf107;
+  --lime-text: #cef652;
+  --lime-tint: rgba(189, 241, 7, 0.12);
+  --action: var(--lime);
+  --on-action: #0a0805;
+  --glow: rgba(189, 241, 7, 0.22);
+  --selection: rgba(189, 241, 7, 0.30);
+  --focus-ring: var(--lime);
+  --duvet: #8b6cff;
+  --duvet-text: #b3a6ff;
+  --duvet-tint: rgba(139, 108, 255, 0.16);
+  --duvet-qr-ink: #401d8e;
+  --duvet-qr-plate: #ffffff;
+  --shadow-rim: inset 0 1px 0 rgba(231, 231, 222, 0.08);
+  --shadow-float: inset 0 1px 0 rgba(231, 231, 222, 0.10), 0 24px 64px -24px rgba(0, 0, 0, 0.80);
+  --shadow-glow: 0 0 0 1px rgba(189, 241, 7, 0.40), 0 0 64px -12px rgba(189, 241, 7, 0.45);
+  --shadow-duvet: 0 0 0 1px rgba(139, 108, 255, 0.45), 0 0 64px -12px rgba(139, 108, 255, 0.40);
+}
+[data-theme="light"] {
+  --ground: #f1f1ea;
+  --ground-sunk: #e7e7de;
+  --surface: #fafaf7;
+  --surface-raised: #ffffff;
+  --glass: rgba(250, 250, 247, 0.74);
+  --glass-edge: rgba(17, 14, 9, 0.08);
+  --ink: #110e09;
+  --ink-muted: #5e5b50;
+  --line: rgba(17, 14, 9, 0.10);
+  --line-strong: rgba(17, 14, 9, 0.18);
+  --fill-hover: rgba(17, 14, 9, 0.05);
+  --fill-press: rgba(17, 14, 9, 0.09);
+  --lime-text: #4b7013;
+  --lime-tint: rgba(189, 241, 7, 0.22);
+  --action: var(--ink);
+  --on-action: var(--lime);
+  --glow: rgba(189, 241, 7, 0.35);
+  --selection: rgba(189, 241, 7, 0.40);
+  --focus-ring: var(--lime-text);
+  --duvet: #7a68e8;
+  --duvet-text: #5a45d6;
+  --duvet-tint: rgba(122, 104, 232, 0.14);
+  --shadow-rim: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 1px 2px rgba(17, 14, 9, 0.06);
+  --shadow-float: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 24px 64px -28px rgba(17, 14, 9, 0.28);
+  --shadow-glow: 0 0 0 1px rgba(75, 112, 19, 0.45), 0 0 64px -16px rgba(189, 241, 7, 0.70);
+  --shadow-duvet: 0 0 0 1px rgba(122, 104, 232, 0.50), 0 0 64px -16px rgba(122, 104, 232, 0.45);
+}
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+  --radius-tag: 2px;
+  --radius-control: 4px;
+  --radius-card: 8px;
+  --radius-person: 9999px;
+  --blur-glass: 24px;
+  --opacity-grain: 0.05;
+  --size-measure: 680px;
+  --size-page: 1120px;
+  --size-hit: 44px;
+  --size-icon: 20px;
+  --size-avatar: 96px;
+  --size-qr: 200px;
+  --font-slab: "Zilla Slab", Rockwell, "Roboto Slab", Georgia, serif;
+  --font-mono: "Martian Mono", ui-monospace, Menlo, monospace;
+  --text-display: 600 64px/1 var(--font-slab);
+  --text-headline: 600 36px/1.1 var(--font-slab);
+  --text-title: 600 22px/1.25 var(--font-slab);
+  --text-lead: 400 21px/1.5 var(--font-slab);
+  --text-body: 400 18px/1.6 var(--font-slab);
+  --text-small: 400 15px/1.5 var(--font-slab);
+  --text-figure: 500 48px/1 var(--font-mono);
+  --text-data: 400 14px/1.5 var(--font-mono);
+  --text-label: 500 12px/1.4 var(--font-mono);
+}
+.display { font-family: var(--font-slab); font-size: 64px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
+.headline { font-family: var(--font-slab); font-size: 36px; line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
+.title { font-family: var(--font-slab); font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+.lead { font-family: var(--font-slab); font-size: 21px; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+.body { font-family: var(--font-slab); font-size: 18px; line-height: 1.6; font-weight: 400; letter-spacing: 0; }
+.small { font-family: var(--font-slab); font-size: 15px; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+.figure { font-family: var(--font-mono); font-size: 48px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; }
+.data { font-family: var(--font-mono); font-size: 14px; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+.label { font-family: var(--font-mono); font-size: 12px; line-height: 1.4; font-weight: 500; letter-spacing: 0.08em; }

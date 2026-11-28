@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script>
+			// Theme before first paint. localStorage "yz-theme" is system, light or dark (default system);
+			// ThemeSwitch.svelte uses the same key and keeps <html data-theme> current afterwards.
+			(() => {
+				let mode = 'system';
+				try {
+					const stored = localStorage.getItem('yz-theme');
+					if (stored === 'light' || stored === 'dark') mode = stored;
+				} catch {}
+				const light =
+					mode === 'light' ||
+					(mode === 'system' && matchMedia('(prefers-color-scheme: light)').matches);
+				document.documentElement.dataset.theme = light ? 'light' : 'dark';
+			})();
+		</script>
+		<link rel="icon" href="%sveltekit.assets%/favicon.png" type="image/png" />
+		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
+		<link rel="alternate" type="application/rss+xml" title="yuzucchii" href="/rss.xml" />
+		%sveltekit.head%
+		<noscript>
+			<!-- Without JavaScript: the nav keeps its glass, the carousel scrolls sideways, and controls that need a script stay out of the way. -->
+			<style>
+				.yz-nav {
+					background: var(--glass);
+					-webkit-backdrop-filter: blur(var(--blur-glass)) saturate(140%);
+					backdrop-filter: blur(var(--blur-glass)) saturate(140%);
+					border-bottom-color: var(--glass-edge);
+				}
+				@media (prefers-reduced-transparency: reduce) {
+					.yz-nav {
+						background: var(--surface);
+						-webkit-backdrop-filter: none;
+						backdrop-filter: none;
+					}
+				}
+				.yz-theme,
+				.yz-carousel__controls,
+				.yz-duvet-card__id .yz-button {
+					display: none;
+				}
+				.yz-carousel__viewport {
+					overflow-x: auto;
+					scroll-snap-type: x mandatory;
+				}
+				.yz-carousel__slide {
+					scroll-snap-align: start;
+				}
+			</style>
+		</noscript>
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>
