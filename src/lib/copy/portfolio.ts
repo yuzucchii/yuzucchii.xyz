@@ -85,8 +85,7 @@ const en = {
 				source: `npm, ${formatDays(seyfertInstalls.from, seyfertInstalls.to, 'en')}`
 			}
 		],
-		github: { text: 'GitHub', hidden: 'Seyfert on ' } satisfies LinkLabel,
-		sponsor: 'Sponsor on GitHub'
+		github: { text: 'GitHub', hidden: 'Seyfert on ' } satisfies LinkLabel
 	},
 	range: { eyebrow: 'Range', title: "Languages I've shipped in" }
 };
@@ -170,8 +169,7 @@ const es: typeof en = {
 				source: `npm, ${formatDays(seyfertInstalls.from, seyfertInstalls.to, 'es')}`
 			}
 		],
-		github: { text: 'GitHub', hidden: 'Seyfert en ' },
-		sponsor: 'Patrocíname en GitHub'
+		github: { text: 'GitHub', hidden: 'Seyfert en ' }
 	},
 	range: { eyebrow: 'Repertorio', title: 'Lenguajes con los que he lanzado proyectos' }
 };

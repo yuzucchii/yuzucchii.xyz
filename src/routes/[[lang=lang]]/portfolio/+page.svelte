@@ -125,11 +125,6 @@
 									aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"></path></svg
 								></a
 							>
-							<a class="yz-button yz-button--ghost" href={LINKS.sponsor}
-								>{t.seyfert.sponsor}<svg class="yz-icon" viewBox="0 0 20 20" aria-hidden="true"
-									><path d="M6 14 14 6M7 6h7v7"></path></svg
-								></a
-							>
 						</div>
 					</div>
 				</div>

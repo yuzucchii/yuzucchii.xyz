@@ -132,6 +132,7 @@ No placeholder is left in the copy. Left out on purpose, for now: the "Listens t
 - Between about 740 and 1060 px wide, "335,874" ran into the next stat, so the Duvet stats use a 14rem column minimum from 640 px up; the 1440 px layout is unchanged.
 - Without JavaScript, the nav keeps its glass, the carousel scrolls sideways, and the theme switch, carousel buttons and copy button (which need a script) are hidden. The site is dark without JavaScript.
 - The favicon and Apple touch icon are the avatar.
+- Seyfert's card has no Sponsor button; the Sponsor link is in the footer and on Contact.
 - The Spanish version: the nav's language link ("Español" or "English", right of the menu), whose labels never break inside and whose list wraps whole links on a narrow phone. At 320 px the theme switch drops to its own row.
 - Portfolio ends with the About page's "reach me on Duvet" band (`ReachBand.svelte`), so the page that shows the work says how to reach me, and both bands add a line with my email. Contact's "Elsewhere" is an `h2`, styled as before.
 - Type sizes are in rem (the same at the default 16 px), so text grows with the reader's browser font setting; `--size-measure` is 42.5rem so lines keep their length in characters.
