@@ -9,8 +9,8 @@ export function absolute(path: string): string {
 }
 
 export const LINKS = {
-	github: 'https://github.com/yuzudev',
-	sponsor: 'https://github.com/sponsors/yuzudev',
+	github: 'https://github.com/yuzucchii',
+	sponsor: 'https://github.com/sponsors/yuzucchii',
 	email: 'me@yuzucchii.xyz',
 	duvet: 'https://duvet.chat',
 	duvetDownload: 'https://duvet.chat/download',
