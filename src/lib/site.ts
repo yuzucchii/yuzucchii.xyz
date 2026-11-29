@@ -16,8 +16,12 @@ export const LINKS = {
 	duvetDownload: 'https://duvet.chat/download',
 	duvetSource: 'https://github.com/duvetchat',
 	seyfert: 'https://github.com/tiramisulabs/seyfert',
-	x: 'https://x.com/_yuzucchii'
+	x: 'https://x.com/_yuzucchii',
+	tuita: 'https://tuita.chiko.dev/@yuzu'
 } as const;
+
+/** The tuita instance and handle whose posts /blog embeds (TuitaFeed.svelte). */
+export const TUITA = { origin: 'https://tuita.chiko.dev', handle: 'yuzu' } as const;
 
 /**
  * The Duvet user ID, shown and copied on /contact. Its Duvet code's dots, src/lib/duvet-code.ts, are drawn from it by

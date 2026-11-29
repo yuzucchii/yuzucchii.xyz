@@ -2,6 +2,8 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import { formatDay } from '$lib/dates';
 	import { posts } from '$lib/posts';
+	import TuitaFeed from '$lib/components/TuitaFeed.svelte';
+	import { LINKS } from '$lib/site';
 </script>
 
 <Seo
@@ -39,6 +41,15 @@
 	</div>
 </section>
 
+<section class="wrap tuits" aria-labelledby="tuits-title">
+	<h2 class="title" id="tuits-title">Short ones, on tuita</h2>
+	<p class="body">The thoughts that don't need a post. My newest tuits, straight from tuita.</p>
+	<TuitaFeed />
+	<p class="small" style="margin: 0;">
+		<a class="yz-link yz-link--muted" href={LINKS.tuita}>Every tuit on tuita</a>
+	</p>
+</section>
+
 <style>
 	.intro { display: grid; gap: var(--space-16); padding-top: var(--space-96); }
 	.intro h1, .intro p { margin: 0; }
@@ -47,6 +58,10 @@
 	.list { max-width: 880px; padding-top: var(--space-64); }
 	.empty { margin: 0; color: var(--ink-muted); }
 	.follow { padding-top: var(--space-32); }
+	.tuits { display: grid; gap: var(--space-16); padding-top: var(--space-96); }
+	.tuits h2, .tuits > p { margin: 0; }
+	.tuits h2 { color: var(--ink); }
+	.tuits .body { max-width: var(--size-measure); color: var(--ink-muted); }
 	@media (max-width: 639px) {
 	  .intro { padding-top: var(--space-64); }
 	  .list { padding-top: var(--space-48); }
