@@ -10,6 +10,8 @@ const en = {
 	postsLabel: 'Posts',
 	empty: 'Nothing published yet. The first post is on its way.',
 	follow: 'Follow along with RSS',
+	/** After the date of a post written in the other language. */
+	writtenIn: { en: 'In English', es: 'In Spanish' } as Record<Lang, string>,
 	tuita: {
 		title: 'Short ones, on tuita',
 		body: "The thoughts that don't need a post. My newest tuits, straight from tuita.",
@@ -27,6 +29,7 @@ const es: typeof en = {
 	postsLabel: 'Artículos',
 	empty: 'Todavía no hay nada publicado. El primer artículo viene en camino.',
 	follow: 'Síguelo por RSS',
+	writtenIn: { en: 'En inglés', es: 'En español' },
 	tuita: {
 		title: 'Los cortos, en tuita',
 		body: 'Las ideas que no necesitan un artículo. Mis tuits más recientes, directo desde tuita.',

@@ -16,7 +16,7 @@ const config = {
 		inlineStyleThreshold: Infinity,
 		prerender: {
 			// The Spanish pages are reached from the language link on every English page; the feed has no link but the head's.
-			entries: ['*', '/404', '/llms.txt', '/rss.xml', '/sitemap.xml', '/es', '/es/rss.xml']
+			entries: ['*', '/404', '/llms.txt', '/rss.xml', '/sitemap.xml', '/es']
 		}
 	}
 };

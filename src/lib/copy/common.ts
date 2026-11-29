@@ -20,11 +20,6 @@ const en = {
 		body: 'Scan my code with Duvet on your phone, or copy my ID.',
 		email: 'Or email me at',
 		button: 'My Duvet card'
-	},
-	/** The feed's name in the head and its channel description. */
-	feed: {
-		title: 'yuzucchii',
-		description: 'On software, design and how things are built. Strong opinions in plain words.'
 	}
 };
 
@@ -45,10 +40,6 @@ const es: typeof en = {
 		body: 'Escanea mi código con Duvet en tu celular, o copia mi ID.',
 		email: 'O escríbeme a',
 		button: 'Mi tarjeta de Duvet'
-	},
-	feed: {
-		title: 'yuzucchii (español)',
-		description: 'Sobre software, diseño y cómo se construyen las cosas. Opiniones firmes en palabras sencillas.'
 	}
 };
 

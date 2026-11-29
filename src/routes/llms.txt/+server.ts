@@ -1,7 +1,7 @@
 import { formatDay } from '$lib/dates';
 import { localize } from '$lib/i18n';
-import { posts } from '$lib/posts';
-import { LINKS, absolute } from '$lib/site';
+import { postPath, posts } from '$lib/posts';
+import { FEED, LINKS, absolute } from '$lib/site';
 
 export const prerender = true;
 
@@ -16,7 +16,7 @@ export function GET(): Response {
 				'',
 				...posts.map(
 					(post) =>
-						`- [${post.title.en}](${absolute(`/blog/${post.slug}`)}): ${post.summary.en} (${formatDay(post.date)}). In Spanish: [${post.title.es}](${absolute(localize(`/blog/${post.slug}`, 'es'))})`
+						`- [${post.title}](${absolute(postPath(post))}): ${post.summary} (${formatDay(post.date)}, in ${post.lang === 'en' ? 'English' : 'Spanish'})`
 				),
 				''
 			]
@@ -29,7 +29,7 @@ export function GET(): Response {
 		'',
 		"What yuzucchii cares about most is how software looks and feels: the type, the spacing, and the way it answers when you use it. Every screen of Duvet is yuzucchii's design. Based in Colombia (UTC−5), working on macOS, speaks Spanish and English.",
 		'',
-		'The site is in English and Spanish: every page below has a Spanish twin under /es (for example /es/portfolio).',
+		'The site is in English and Spanish: every page below has a Spanish twin under /es (for example /es/portfolio). Blog posts are not translated: each is in the language it was written in.',
 		'',
 		'## Projects',
 		'',
@@ -59,7 +59,7 @@ export function GET(): Response {
 		`- [tuita](${LINKS.tuita})`,
 		`- [Download Duvet](${LINKS.duvetDownload})`,
 		`- [Email](mailto:${LINKS.email})`,
-		`- [RSS feed](${absolute('/rss.xml')}), [in Spanish](${absolute(localize('/rss.xml', 'es'))})`,
+		`- [RSS feed](${absolute(FEED.path)})`,
 		`- [Sitemap](${absolute('/sitemap.xml')})`,
 		''
 	].join('\n');

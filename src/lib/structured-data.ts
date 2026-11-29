@@ -8,7 +8,7 @@ import { about } from './copy/about';
 import { portfolio } from './copy/portfolio';
 import { duvetScreens, screenUrl } from './duvet-screens';
 import { localize, type Lang } from './i18n';
-import type { Post } from './posts';
+import { postPath, type Post } from './posts';
 import { LINKS, SHARE_IMAGE, SITE_NAME, absolute } from './site';
 
 type Node = Record<string, unknown>;
@@ -174,31 +174,29 @@ export function blogGraph(lang: Lang, name: string, description: string, posts: 
 		author: ref(PERSON_ID),
 		blogPost: posts.map((post) => ({
 			'@type': 'BlogPosting',
-			'@id': pageUrl(`/blog/${post.slug}`, lang),
-			headline: post.title[lang],
+			'@id': absolute(postPath(post)),
+			headline: post.title,
+			inLanguage: post.lang,
 			datePublished: post.date
 		}))
 	});
 }
 
-/** One post, which names its twin in the other language. */
-export function postGraph(lang: Lang, post: Post) {
-	const path = `/blog/${post.slug}`;
-	const other: Lang = lang === 'en' ? 'es' : 'en';
-	return graph(lang, {
+/** One post, in the language it was written in. Posts aren't translated, so it has no twin. */
+export function postGraph(post: Post) {
+	const url = absolute(postPath(post));
+	return graph(post.lang, {
 		'@type': 'BlogPosting',
-		'@id': pageUrl(path, lang),
-		url: pageUrl(path, lang),
-		mainEntityOfPage: pageUrl(path, lang),
-		headline: post.title[lang],
-		description: post.summary[lang],
+		'@id': url,
+		url,
+		mainEntityOfPage: url,
+		headline: post.title,
+		description: post.summary,
 		datePublished: post.date,
-		inLanguage: lang,
+		inLanguage: post.lang,
 		image: SHARE_IMAGE.url,
 		author: ref(PERSON_ID),
 		publisher: ref(PERSON_ID),
-		isPartOf: ref(blogId(lang)),
-		// The English post is the original; the Spanish one is its translation.
-		...(lang === 'en' ? { workTranslation: ref(pageUrl(path, other)) } : { translationOfWork: ref(pageUrl(path, other)) })
+		isPartOf: ref(blogId(post.lang))
 	});
 }

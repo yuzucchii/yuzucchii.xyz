@@ -3,8 +3,8 @@
 	import { BUILD_COMMIT, BUILD_DAY } from '$lib/build';
 	import { common } from '$lib/copy/common';
 	import { formatDay } from '$lib/dates';
-	import { langOf, localize } from '$lib/i18n';
-	import { LINKS } from '$lib/site';
+	import { langOf } from '$lib/i18n';
+	import { FEED, LINKS } from '$lib/site';
 
 	const lang = $derived(langOf(page.url.pathname));
 	const t = $derived(common[lang].footer);
@@ -15,7 +15,7 @@
 	<div class="yz-footer__inner">
 		<p class="yz-footer__about"><strong>yuzucchii</strong>. {t.madeIn} © {year}</p>
 		<ul class="yz-links">
-			<li><a class="yz-link yz-link--muted" href={localize('/rss.xml', lang)}>{t.rss}</a></li>
+			<li><a class="yz-link yz-link--muted" href={FEED.path}>{t.rss}</a></li>
 			<li><a class="yz-link yz-link--muted" href="/sitemap.xml">{t.sitemap}</a></li>
 			<li><a class="yz-link yz-link--muted" href="/llms.txt">llms.txt</a></li>
 			<li><a class="yz-link yz-link--muted" href={LINKS.sponsor}>{t.sponsor}</a></li>

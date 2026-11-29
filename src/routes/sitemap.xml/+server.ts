@@ -1,29 +1,23 @@
 import { LANGS, localize } from '$lib/i18n';
-import { posts } from '$lib/posts';
+import { postPath, posts } from '$lib/posts';
 import { absolute } from '$lib/site';
 
 export const prerender = true;
 
-/** Every indexable page, by its English path, with the day it last changed (for posts). */
-const pages: { path: string; lastmod?: string }[] = [
-	{ path: '/' },
-	{ path: '/portfolio' },
-	{ path: '/blog' },
-	{ path: '/contact' },
-	...posts.map((post) => ({ path: `/blog/${post.slug}`, lastmod: post.date }))
-];
+/** The site's pages, by their English path. Each has a Spanish twin. */
+const pages = ['/', '/portfolio', '/blog', '/contact'];
 
 /**
- * Every indexable page in both languages. Each entry lists its twins (hreflang en, es and x-default,
- * the English page), so search engines show readers the page in their language.
+ * Every indexable page. A page appears in both languages, each entry listing its twins (hreflang en, es and
+ * x-default, the English page), so search engines show readers the page in their language. A post appears
+ * once, at its one address, with no twins: posts aren't translated.
  */
 export function GET(): Response {
-	const urls = pages.flatMap(({ path, lastmod }) =>
+	const twinned = pages.flatMap((path) =>
 		LANGS.map((lang) =>
 			[
 				'\t<url>',
 				`\t\t<loc>${absolute(localize(path, lang))}</loc>`,
-				...(lastmod ? [`\t\t<lastmod>${lastmod}</lastmod>`] : []),
 				...LANGS.map(
 					(other) =>
 						`\t\t<xhtml:link rel="alternate" hreflang="${other}" href="${absolute(localize(path, other))}" />`
@@ -33,6 +27,10 @@ export function GET(): Response {
 			].join('\n')
 		)
 	);
+	const single = posts.map((post) =>
+		['\t<url>', `\t\t<loc>${absolute(postPath(post))}</loc>`, `\t\t<lastmod>${post.date}</lastmod>`, '\t</url>'].join('\n')
+	);
+	const urls = [...twinned, ...single];
 
 	const body = [
 		'<?xml version="1.0" encoding="UTF-8"?>',

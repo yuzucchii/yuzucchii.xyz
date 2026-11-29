@@ -1,8 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { common } from '$lib/copy/common';
 	import { LANGS, OG_LOCALES, langOf, localize } from '$lib/i18n';
-	import { SHARE_IMAGE, SITE_NAME, absolute } from '$lib/site';
+	import { FEED, SHARE_IMAGE, SITE_NAME, absolute } from '$lib/site';
 
 	type Props = {
 		title: string;
@@ -12,6 +11,8 @@
 		 * language. Leave it out on pages search engines shouldn't index.
 		 */
 		path?: string;
+		/** False for a page with no twin in the other language (a post, which is never translated). */
+		twins?: boolean;
 		type?: 'website' | 'article';
 		/** Publication day of an article, "YYYY-MM-DD". */
 		published?: string;
@@ -19,7 +20,7 @@
 		jsonLd?: Record<string, unknown>;
 	};
 
-	let { title, description, path, type = 'website', published, jsonLd }: Props = $props();
+	let { title, description, path, twins = true, type = 'website', published, jsonLd }: Props = $props();
 
 	const lang = $derived(langOf(page.url.pathname));
 	const url = $derived(path ? absolute(localize(path, lang)) : undefined);
@@ -38,22 +39,26 @@
 	<meta name="author" content={SITE_NAME} />
 	{#if path && url}
 		<link rel="canonical" href={url} />
-		<!-- Each page names itself and its twin, so search engines show the reader's language. -->
-		{#each LANGS as other (other)}
-			<link rel="alternate" hreflang={other} href={absolute(localize(path, other))} />
-		{/each}
-		<link rel="alternate" hreflang="x-default" href={absolute(path)} />
+		{#if twins}
+			<!-- Each page names itself and its twin, so search engines show the reader's language. -->
+			{#each LANGS as other (other)}
+				<link rel="alternate" hreflang={other} href={absolute(localize(path, other))} />
+			{/each}
+			<link rel="alternate" hreflang="x-default" href={absolute(path)} />
+		{/if}
 		<meta property="og:url" content={url} />
 	{:else}
 		<meta name="robots" content="noindex" />
 	{/if}
-	<link rel="alternate" type="application/rss+xml" title={common[lang].feed.title} href={localize('/rss.xml', lang)} />
+	<link rel="alternate" type="application/rss+xml" title={FEED.title} href={FEED.path} />
 	<meta property="og:type" content={type} />
 	<meta property="og:site_name" content={SITE_NAME} />
 	<meta property="og:locale" content={OG_LOCALES[lang]} />
-	{#each LANGS.filter((other) => other !== lang) as other (other)}
-		<meta property="og:locale:alternate" content={OG_LOCALES[other]} />
-	{/each}
+	{#if twins}
+		{#each LANGS.filter((other) => other !== lang) as other (other)}
+			<meta property="og:locale:alternate" content={OG_LOCALES[other]} />
+		{/each}
+	{/if}
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:image" content={SHARE_IMAGE.url} />

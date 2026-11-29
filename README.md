@@ -18,18 +18,20 @@ bun run preview    # serves the build locally
 
 ## Where things are
 
-- `src/routes/`: `+layout.svelte` (fonts, styles, skip link, Nav, `<main>`, Footer), `[[lang=lang]]/` (every page in both languages: `+page.svelte` (About), `portfolio/`, `blog/`, `contact/` and the generated `rss.xml`), `404/` (becomes `build/404.html`), `+error.svelte`, and the generated `sitemap.xml` and `llms.txt`.
+- `src/routes/`: `+layout.svelte` (fonts, styles, skip link, Nav, `<main>`, Footer), `[[lang=lang]]/` (every page in both languages: `+page.svelte` (About), `portfolio/`, `blog/` and `contact/`; and the posts, each in its own language only), `404/` (becomes `build/404.html`), `+error.svelte`, and the generated `rss.xml`, `sitemap.xml` and `llms.txt`.
 - `src/lib/styles/`: `tokens.css` (copied as is, except type sizes in rem), `components.css` (the design system's `bundle.css` without its Google Fonts `@import`; every class starts with `yz-`) and `site.css` (the rules all four designs repeat).
 - `src/lib/components/`: Nav (with the language link), ThemeSwitch, Footer, Carousel, DuvetCard (the QR tile), CopyButton, TuitaEmbed (tuita's post and profile iframes), ReachBand (the "reach me on Duvet" band closing About and Portfolio), Seo (title, description, canonical, hreflang, Open Graph, Twitter, JSON-LD), NotFound (the 404) and PostPage (a real post).
 - `src/lib/i18n.ts`: the two languages and their paths. `src/lib/copy/`: every page's words, English and Spanish side by side. `src/lib/structured-data.ts`: each page's JSON-LD.
-- `src/lib/duvet-screens.ts`: the carousel's slides. `src/lib/posts.ts`: the blog. `src/lib/figures.ts`: the portfolio's numbers. `src/lib/site.ts`: site URL, links, the Duvet ID and the share image.
+- `src/lib/duvet-screens.ts`: the carousel's slides. `src/lib/posts.ts`: the blog's posts. `src/lib/figures.ts`: the portfolio's numbers. `src/lib/site.ts`: site URL, links, the Duvet ID and the share image.
 - `static/`: images, `robots.txt`, `_headers` (Cloudflare caching), favicons. `scripts/images.sh` makes the images; `assets/avatar.jpg` is the avatar's original.
 
 ## English and Spanish
 
 Every page exists twice: English at the root (`/portfolio`) and Spanish under `/es` (`/es/portfolio`), from the same route in `src/routes/[[lang=lang]]/` (the matcher, `src/params/lang.ts`, accepts only `es`). A page finds its language from its path (`langOf` in `src/lib/i18n.ts`) and reads its words from `src/lib/copy/<page>.ts`, where the Spanish object is typed as the English one: `bun run check` fails if a string is missing in either. The Spanish is written for Latin America, Colombian usage, with tú, and in the masculine where it speaks of me.
 
-Nothing redirects by browser language. The nav links each page to its twin, named in its own language; `<html lang>` is set per page (`hooks.server.ts`, then the layout on client navigation); and the head and `sitemap.xml` list both versions with `hreflang` and `x-default` (English). Numbers and dates follow the language: "335,874" and "28 Nov 2026", "335.874" and "28 nov 2026". Each language has its own feed: `/rss.xml` and `/es/rss.xml`. Duvet's apps are in English only, so the Spanish copy names their screens in English ("abre Friends").
+Nothing redirects by browser language. The nav links each page to its twin, named in its own language; `<html lang>` is set per page (`hooks.server.ts`, then the layout on client navigation); and the head and `sitemap.xml` list both versions with `hreflang` and `x-default` (English). Numbers and dates follow the language: "335,874" and "28 Nov 2026", "335.874" and "28 nov 2026". Duvet's apps are in English only, so the Spanish copy names their screens in English ("abre Friends").
+
+Blog posts are never translated. Each is written once, in English or Spanish, and lives only at its language's address (`/blog/<slug>` or `/es/blog/<slug>`); the other address is a 404 (`[[lang=lang]]/blog/+layout.ts`), so a link to it fails the build. Both blogs list every post under its own title, with "In English" or "En español" after the date when it isn't in the page's language. A post's language link goes to the other language's blog, and its head names no twin. There is one feed, `/rss.xml`, with every post as written.
 
 To add a string, add it to both objects in the page's copy file. To add a page, put it under `[[lang=lang]]/`, give it a copy file, and add its English path to `pages` in `sitemap.xml/+server.ts`.
 
@@ -52,42 +54,36 @@ The code on /contact is the Duvet code of `DUVET_ID` (`src/lib/site.ts`): the QR
 
 ## Add a post
 
-Every post is written in both languages.
+Posts are never translated: write each one once, in English or in Spanish.
 
-1. Add it to `all` in `src/lib/posts.ts`:
+1. Add it to `all` in `src/lib/posts.ts`, with the language it's written in:
 
    ```ts
    {
    	slug: 'why-duvet',
-   	title: { en: "Why I'm building Duvet", es: 'Por qué estoy construyendo Duvet' },
-   	summary: { en: 'What Duvet is for, and what it will never do.', es: 'Para qué es Duvet, y lo que nunca va a hacer.' },
+   	lang: 'en',
+   	title: "Why I'm building Duvet",
+   	summary: 'What Duvet is for, and what it will never do.',
    	date: '2026-12-01'
    },
    ```
 
-2. Create `src/routes/[[lang=lang]]/blog/<slug>/+page.svelte` and write the post in plain HTML, Spanish first. Prose styles paragraphs, `h2`/`h3`, lists, quotes, inline code and images:
+2. Create `src/routes/[[lang=lang]]/blog/<slug>/+page.svelte` and write the post in plain HTML. Prose styles paragraphs, `h2`/`h3`, lists, quotes, inline code and images:
 
    ```svelte
    <script lang="ts">
-   	import { page } from '$app/state';
    	import PostPage from '$lib/components/PostPage.svelte';
-   	import { langOf } from '$lib/i18n';
    	import { getPost } from '$lib/posts';
 
    	const post = getPost('why-duvet');
-   	const lang = $derived(langOf(page.url.pathname));
    </script>
 
    <PostPage {post}>
-   	{#if lang === 'es'}
-   		<p>…</p>
-   	{:else}
-   		<p>…</p>
-   	{/if}
+   	<p>…</p>
    </PostPage>
    ```
 
-3. Build. The post is listed on `/blog` and `/es/blog` and lands in both feeds, `/sitemap.xml` and `/llms.txt`.
+3. Build. The post gets one address, in its language (`/blog/why-duvet`, or `/es/blog/why-duvet` for a post in Spanish), is listed on `/blog` and `/es/blog` under its own title, and lands in `/rss.xml`, `/sitemap.xml` and `/llms.txt`.
 
 The build fails on a link to an anchor that doesn't exist.
 

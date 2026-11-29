@@ -4,9 +4,9 @@
 	import TuitaEmbed from '$lib/components/TuitaEmbed.svelte';
 	import { blog } from '$lib/copy/blog';
 	import { formatDay } from '$lib/dates';
-	import { langOf, localize } from '$lib/i18n';
-	import { posts } from '$lib/posts';
-	import { LINKS } from '$lib/site';
+	import { langOf } from '$lib/i18n';
+	import { postPath, posts } from '$lib/posts';
+	import { FEED, LINKS } from '$lib/site';
 	import { blogGraph } from '$lib/structured-data';
 
 	const lang = $derived(langOf(page.url.pathname));
@@ -25,12 +25,16 @@
 	<div class="list">
 		{#if posts.length}
 			<ul class="yz-posts">
+				<!-- Posts aren't translated: each is listed as written, and says so when it isn't in the page's language. -->
 				{#each posts as post (post.slug)}
+					{@const foreign = post.lang !== lang ? post.lang : undefined}
 					<li>
-						<a class="yz-post__link" href={localize(`/blog/${post.slug}`, lang)}>
-							<span class="yz-post__date data">{formatDay(post.date, lang)}</span>
-							<span class="yz-post__title title">{post.title[lang]}</span>
-							<span class="yz-post__summary">{post.summary[lang]}</span>
+						<a class="yz-post__link" href={postPath(post)} hreflang={foreign}>
+							<span class="yz-post__date data"
+								>{formatDay(post.date, lang)}{#if foreign}<span class="written">{t.writtenIn[foreign]}</span>{/if}</span
+							>
+							<span class="yz-post__title title" lang={foreign}>{post.title}</span>
+							<span class="yz-post__summary" lang={foreign}>{post.summary}</span>
 						</a>
 					</li>
 				{/each}
@@ -39,7 +43,7 @@
 			<p class="empty body">{t.empty}</p>
 		{/if}
 		<p class="follow small" style="margin: 0;">
-			<a class="yz-link yz-link--muted" href={localize('/rss.xml', lang)}>{t.follow}</a>
+			<a class="yz-link yz-link--muted" href={FEED.path}>{t.follow}</a>
 		</p>
 	</div>
 </section>
@@ -60,6 +64,8 @@
 	.intro p { max-width: var(--size-measure); color: var(--ink-muted); }
 	.list { max-width: 880px; padding-top: var(--space-64); }
 	.empty { margin: 0; color: var(--ink-muted); }
+	/* Under the date of a post in the other language: "En inglés". */
+	.written { display: block; }
 	.follow { padding-top: var(--space-32); }
 	.tuits { display: grid; gap: var(--space-16); padding-top: var(--space-96); }
 	.tuits h2, .tuits > p { margin: 0; }

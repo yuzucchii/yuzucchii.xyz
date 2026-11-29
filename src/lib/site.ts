@@ -20,6 +20,13 @@ export const LINKS = {
 	tuita: 'https://tuita.chiko.dev/@yuzu'
 } as const;
 
+/** The blog's one feed: every post, in the language it was written in (posts aren't translated). */
+export const FEED = {
+	path: '/rss.xml',
+	title: 'yuzucchii',
+	description: 'On software, design and how things are built. Strong opinions in plain words.'
+} as const;
+
 /** The tuita instance and handle embedded on /blog and /contact (TuitaEmbed.svelte). */
 export const TUITA = { origin: 'https://tuita.chiko.dev', handle: 'yuzu' } as const;
 

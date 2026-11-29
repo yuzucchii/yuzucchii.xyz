@@ -15,8 +15,15 @@
 		{ path: '/contact', key: 'contact' }
 	] as const;
 
-	// The page in the other language. The 404 and error pages have no twin, so they offer the other home page.
-	const here = $derived(page.error || page.route.id === '/404' ? '/' : unlocalize(page.url.pathname));
+	// The page in the other language. The 404 and error pages have no twin, so they offer the other home page;
+	// posts aren't translated, so a post offers the other language's blog.
+	const here = $derived(
+		page.error || page.route.id === '/404'
+			? '/'
+			: page.route.id?.startsWith('/[[lang=lang]]/blog/')
+				? '/blog'
+				: unlocalize(page.url.pathname)
+	);
 
 	// Glass only once content scrolls under the nav: the sentinel marks the top of the page.
 	let glass = $state(false);
