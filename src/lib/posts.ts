@@ -8,8 +8,15 @@ export type Post = {
 	date: string;
 };
 
-/** Every post. None is published yet: README.md says how to add one. */
-const all: Post[] = [];
+/** Every post. README.md says how to add one. */
+const all: Post[] = [
+	{
+		slug: 'how-this-site-is-built',
+		title: 'How this site is built',
+		summary: 'No server, no database, no cookies: a few static files, built so that mistakes fail the build.',
+		date: '2026-11-28'
+	}
+];
 
 /** Every post, newest first: the list on /blog, the feed, the sitemap and llms.txt. */
 export const posts: Post[] = [...all].sort((a, b) => b.date.localeCompare(a.date));

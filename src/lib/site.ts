@@ -20,7 +20,7 @@ export const LINKS = {
 	tuita: 'https://tuita.chiko.dev/@yuzu'
 } as const;
 
-/** The tuita instance and handle whose posts /blog embeds (TuitaFeed.svelte). */
+/** The tuita instance and handle embedded on /blog and /contact (TuitaEmbed.svelte). */
 export const TUITA = { origin: 'https://tuita.chiko.dev', handle: 'yuzu' } as const;
 
 /**

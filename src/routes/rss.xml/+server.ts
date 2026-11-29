@@ -27,7 +27,7 @@ export function GET(): Response {
 		'\t<channel>',
 		`\t\t<title>${SITE_NAME}</title>`,
 		`\t\t<link>${absolute('/blog')}</link>`,
-		'\t\t<description>On software, design and Duvet. Strong opinions in plain words.</description>',
+		'\t\t<description>On software, design and how things are built. Strong opinions in plain words.</description>',
 		'\t\t<language>en</language>',
 		`\t\t<lastBuildDate>${new Date(BUILD_TIME).toUTCString()}</lastBuildDate>`,
 		`\t\t<atom:link href="${absolute('/rss.xml')}" rel="self" type="application/rss+xml" />`,

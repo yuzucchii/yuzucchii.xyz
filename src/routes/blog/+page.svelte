@@ -2,20 +2,20 @@
 	import Seo from '$lib/components/Seo.svelte';
 	import { formatDay } from '$lib/dates';
 	import { posts } from '$lib/posts';
-	import TuitaFeed from '$lib/components/TuitaFeed.svelte';
+	import TuitaEmbed from '$lib/components/TuitaEmbed.svelte';
 	import { LINKS } from '$lib/site';
 </script>
 
 <Seo
 	title="yuzucchii: blog"
-	description="Writing on software, design and Duvet. Strong opinions in plain words."
+	description="Writing on software, design and how things are built. Strong opinions in plain words."
 	path="/blog"
 />
 
 <section class="wrap intro" aria-labelledby="page-title">
 	<p class="label" style="color: var(--ink-muted); text-transform: uppercase;">Blog</p>
 	<h1 class="display" id="page-title">Writing</h1>
-	<p class="lead">On software, design and Duvet. Strong opinions in plain words.</p>
+	<p class="lead">On software, design and how things are built. Strong opinions in plain words.</p>
 </section>
 
 <section class="wrap" aria-label="Posts">
@@ -44,7 +44,7 @@
 <section class="wrap tuits" aria-labelledby="tuits-title">
 	<h2 class="title" id="tuits-title">Short ones, on tuita</h2>
 	<p class="body">The thoughts that don't need a post. My newest tuits, straight from tuita.</p>
-	<TuitaFeed />
+	<TuitaEmbed view="posts" title="Posts by @yuzu on tuita" height={720} />
 	<p class="small" style="margin: 0;">
 		<a class="yz-link yz-link--muted" href={LINKS.tuita}>Every tuit on tuita</a>
 	</p>

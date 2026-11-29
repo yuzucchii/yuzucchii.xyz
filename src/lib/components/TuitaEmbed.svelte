@@ -2,15 +2,30 @@
 	import { onMount } from 'svelte';
 	import { TUITA } from '$lib/site';
 
-	// tuita's "profile with posts" embed: the profile card, then the newest public posts, pinned first.
-	// 20 is the most the embed shows; the link under it leads to the rest.
-	const LIMIT = 20;
-	const base = `${TUITA.origin}/embed/@${TUITA.handle}/posts?limit=${LIMIT}`;
+	type Props = {
+		/**
+		 * Which of tuita's embeds: `posts` (the profile card, then the newest public posts, pinned first),
+		 * `card` (picture, name, handle, bio) or `full` (banner, bio, location, website, join date, counts).
+		 */
+		view: 'posts' | 'card' | 'full';
+		/** The frame's name for screen readers. */
+		title: string;
+		/** The height before the frame reports its own (and without JavaScript). */
+		height?: number;
+	};
+
+	let { view, title, height: initialHeight = 480 }: Props = $props();
+
+	// 20 posts is the most the embed shows; pages link to the profile for the rest.
+	const PATHS = { posts: '/posts?limit=20', card: '', full: '/full' } as const;
+	const base = $derived(`${TUITA.origin}/embed/@${TUITA.handle}${PATHS[view]}`);
+	const join = $derived(base.includes('?') ? '&' : '?');
 
 	// The frame posts {type: 'tuita:embed-size', height} on load and whenever its card resizes. We size it
 	// here instead of loading tuita's /embed.js, so the site runs no third-party script.
 	let frame: HTMLIFrameElement | undefined = $state();
-	let height = $state(720);
+	let reported: number | undefined = $state();
+	const height = $derived(reported ?? initialHeight);
 
 	// The embed follows the reader's system unless told a theme, and the site may be set against the
 	// system, so the frame gets <html data-theme> and is rendered only once that's known (no double load).
@@ -28,7 +43,7 @@
 			const data = event.data as { type?: unknown; height?: unknown } | null;
 			if (data?.type !== 'tuita:embed-size') return;
 			const next = Number(data.height);
-			if (next > 0 && next < 100_000) height = Math.ceil(next);
+			if (next > 0 && next < 100_000) reported = Math.ceil(next);
 		};
 		addEventListener('message', onMessage);
 
@@ -41,22 +56,17 @@
 
 <div class="tuita">
 	{#if theme}
-		<iframe
-			bind:this={frame}
-			src="{base}&theme={theme}"
-			title="Posts by @{TUITA.handle} on tuita"
-			style="height: {height}px"
-			loading="lazy"
+		<iframe bind:this={frame} src="{base}{join}theme={theme}" {title} style="height: {height}px" loading="lazy"
 		></iframe>
 	{/if}
 	<noscript>
-		<iframe src={base} title="Posts by @{TUITA.handle} on tuita" style="height: 720px" loading="lazy"
-		></iframe>
+		<iframe src={base} {title} style="height: {initialHeight}px" loading="lazy"></iframe>
 	</noscript>
 </div>
 
 <style>
 	.tuita {
+		width: 100%;
 		max-width: 550px;
 	}
 	iframe {

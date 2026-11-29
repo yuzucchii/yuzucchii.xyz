@@ -19,7 +19,7 @@
 				name: SITE_NAME,
 				url: absolute('/'),
 				image: absolute('/images/avatar-192.jpg'),
-				sameAs: [LINKS.github, LINKS.x]
+				sameAs: [LINKS.github, LINKS.x, LINKS.tuita]
 			},
 			{
 				'@type': 'Organization',

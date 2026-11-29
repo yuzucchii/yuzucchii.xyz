@@ -1,6 +1,8 @@
 <script lang="ts">
 	import DuvetCard from '$lib/components/DuvetCard.svelte';
 	import Seo from '$lib/components/Seo.svelte';
+	import TuitaEmbed from '$lib/components/TuitaEmbed.svelte';
+	import { LINKS } from '$lib/site';
 </script>
 
 <Seo
@@ -22,9 +24,11 @@
 				<li><a class="yz-link yz-link--muted" href="https://github.com/yuzudev">GitHub</a></li>
 				<li><a class="yz-link yz-link--muted" href="mailto:me@yuzucchii.xyz">me@yuzucchii.xyz</a></li>
 				<li><a class="yz-link yz-link--muted" href="https://github.com/sponsors/yuzudev">Sponsor on GitHub</a></li>
+				<li><a class="yz-link yz-link--muted" href={LINKS.tuita}>tuita</a></li>
 				<li><a class="yz-link yz-link--muted" href="https://x.com/_yuzucchii">X (Twitter)</a></li>
 			</ul>
 		</div>
+		<TuitaEmbed view="full" title="@yuzu's profile on tuita" height={340} />
 	</div>
 
 	<DuvetCard />
@@ -36,7 +40,7 @@
 	.contact-text h1, .contact-text p { margin: 0; }
 	.contact-text h1 { color: var(--ink); text-wrap: balance; }
 	.contact-text p { max-width: 560px; color: var(--ink-muted); }
-	.elsewhere { display: grid; gap: var(--space-8); padding-top: var(--space-32); }
+	.elsewhere { display: grid; gap: var(--space-8); padding-top: var(--space-32); padding-bottom: var(--space-16); }
 	@media (max-width: 799px) {
 	  .contact { grid-template-columns: minmax(0, 1fr); justify-items: center; }
 	  .contact-text { justify-items: start; width: 100%; }

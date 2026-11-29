@@ -1,6 +1,6 @@
 # yuzucchii.xyz
 
-yuzucchii's personal site: About (`/`), Portfolio, Blog and Contact, ported from the approved designs on the yuzucchii design system. It's a static SvelteKit 2 site (Svelte 5, TypeScript, `@sveltejs/adapter-static`): every route is prerendered to a file in `build/`, and it makes no third-party requests (fonts are self-hosted; no analytics, iframes or CDNs).
+yuzucchii's personal site: About (`/`), Portfolio, Blog and Contact, ported from the approved designs on the yuzucchii design system. It's a static SvelteKit 2 site (Svelte 5, TypeScript, `@sveltejs/adapter-static`): every route is prerendered to a file in `build/`, and it makes no third-party requests (fonts are self-hosted; no analytics or CDNs) except the tuita iframes on /blog and /contact (`TuitaEmbed.svelte`), which the site sizes itself from their `tuita:embed-size` messages instead of loading tuita's script.
 
 ## Run it
 
@@ -20,7 +20,7 @@ bun run preview    # serves the build locally
 
 - `src/routes/`: `+layout.svelte` (fonts, styles, skip link, Nav, `<main>`, Footer), `+page.svelte` (About), `portfolio/`, `blog/`, `contact/`, `404/` (becomes `build/404.html`), `+error.svelte`, and the generated `rss.xml`, `sitemap.xml` and `llms.txt`.
 - `src/lib/styles/`: `tokens.css` (copied as is), `components.css` (the design system's `bundle.css` without its Google Fonts `@import`; every class starts with `yz-`) and `site.css` (the rules all four designs repeat).
-- `src/lib/components/`: Nav, ThemeSwitch, Footer, Carousel, DuvetCard (the QR tile), CopyButton, Seo (title, description, canonical, Open Graph, Twitter, JSON-LD), NotFound (the 404) and PostPage (a real post).
+- `src/lib/components/`: Nav, ThemeSwitch, Footer, Carousel, DuvetCard (the QR tile), CopyButton, TuitaEmbed (tuita's post and profile iframes), Seo (title, description, canonical, Open Graph, Twitter, JSON-LD), NotFound (the 404) and PostPage (a real post).
 - `src/lib/duvet-screens.ts`: the carousel's slides. `src/lib/posts.ts`: the blog. `src/lib/site.ts`: site URL, links, the Duvet ID and the share image.
 - `static/`: images, `robots.txt`, `_headers` (Cloudflare caching), favicons. `scripts/images.sh` makes the images; `assets/avatar.jpg` is the avatar's original.
 
@@ -65,7 +65,7 @@ The code on /contact is the Duvet code of `DUVET_ID` (`src/lib/site.ts`): the QR
 
 3. Build. The post is listed on `/blog` and lands in `/rss.xml`, `/sitemap.xml` and `/llms.txt`.
 
-No post is published yet: `/blog` says so until the first one is added. The build fails on a link to an anchor that doesn't exist.
+The build fails on a link to an anchor that doesn't exist.
 
 ## Deploy to Cloudflare
 
