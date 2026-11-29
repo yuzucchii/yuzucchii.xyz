@@ -1,4 +1,5 @@
 import { formatDay } from '$lib/dates';
+import { localize } from '$lib/i18n';
 import { posts } from '$lib/posts';
 import { LINKS, absolute } from '$lib/site';
 
@@ -14,7 +15,8 @@ export function GET(): Response {
 				'## Writing',
 				'',
 				...posts.map(
-					(post) => `- [${post.title}](${absolute(`/blog/${post.slug}`)}): ${post.summary} (${formatDay(post.date)})`
+					(post) =>
+						`- [${post.title.en}](${absolute(`/blog/${post.slug}`)}): ${post.summary.en} (${formatDay(post.date)}). In Spanish: [${post.title.es}](${absolute(localize(`/blog/${post.slug}`, 'es'))})`
 				),
 				''
 			]
@@ -25,21 +27,28 @@ export function GET(): Response {
 		'',
 		'> yuzucchii is a developer from Colombia who has been writing software since 2018: founder and active developer of Duvet, a chat platform for communities, and creator and former owner of Seyfert, a TypeScript framework for Discord bots.',
 		'',
-		"What yuzucchii cares about most is how software looks and feels: the type, the spacing, and the way it answers when you use it. Every screen of Duvet is yuzucchii's design. Based in Colombia (UTC−5), working on macOS.",
+		"What yuzucchii cares about most is how software looks and feels: the type, the spacing, and the way it answers when you use it. Every screen of Duvet is yuzucchii's design. Based in Colombia (UTC−5), working on macOS, speaks Spanish and English.",
+		'',
+		'The site is in English and Spanish: every page below has a Spanish twin under /es (for example /es/portfolio).',
 		'',
 		'## Projects',
 		'',
-		`- [Duvet](${LINKS.duvet}): a chat platform for communities: spaces with text and voice rooms, direct messages, groups and calls, with the same app on desktop, phones and the web. Role: founder and active developer; yuzucchii designed every screen of it and writes its code. Funded by investors from day one: €2,000 raised before launch. Under the hood: a Go API and gateway with its own voice server, a Flutter app for phones and an Electrobun app for the desktop, kept feature for feature. Named after "Duvet" by bôa. Source: ${LINKS.duvetSource}`,
+		`- [Duvet](${LINKS.duvet}): a chat platform for communities: spaces with text and voice rooms, direct messages, groups and calls, with the same app on desktop, phones and the web. Role: founder and active developer; yuzucchii designed every screen of it and writes its code. Funded by investors from day one: €2,000 raised before launch. Under the hood: a Go API and gateway with its own voice server, a Flutter app for phones and an Electrobun app for the desktop, kept feature for feature. Named after "Duvet" by bôa. Download: ${LINKS.duvetDownload}. Source: ${LINKS.duvetSource}. The portfolio shows eight screens of it, from the Mac and iPhone apps.`,
 		`- [Seyfert](${LINKS.seyfert}): a TypeScript framework for Discord bots, created in June 2022, with an architecture that is easy by default and scalable by design. Role: creator and former owner. Other developers still build on it; it earns through donations and through private consulting for bot developers.`,
 		'',
 		"Languages yuzucchii has shipped in: TypeScript, Dart, Svelte, Gleam, Go, Zig and Haskell.",
 		'',
+		'## Contact',
+		'',
+		`- Duvet is the fastest way to reach yuzucchii: ${absolute('/contact')} has their Duvet code and Duvet ID.`,
+		`- Email: ${LINKS.email}`,
+		'',
 		'## Pages',
 		'',
-		`- [About](${absolute('/')}): principles, the story so far, and the short version.`,
-		`- [Portfolio](${absolute('/portfolio')}): Duvet and Seyfert, with screens, numbers and the stack.`,
-		`- [Blog](${absolute('/blog')}): writing on software, design and how things are built.`,
-		`- [Contact](${absolute('/contact')}): Duvet is the fastest way to reach yuzucchii; the page has the Duvet card.`,
+		`- [About](${absolute('/')}): principles, the story so far, and the short version. Spanish: ${absolute(localize('/', 'es'))}`,
+		`- [Portfolio](${absolute('/portfolio')}): Duvet and Seyfert, with screens, numbers and the stack. Spanish: ${absolute(localize('/portfolio', 'es'))}`,
+		`- [Blog](${absolute('/blog')}): writing on software, design and how things are built. Spanish: ${absolute(localize('/blog', 'es'))}`,
+		`- [Contact](${absolute('/contact')}): Duvet is the fastest way to reach yuzucchii; the page has the Duvet card. Spanish: ${absolute(localize('/contact', 'es'))}`,
 		'',
 		...writing,
 		'## Links',
@@ -50,7 +59,7 @@ export function GET(): Response {
 		`- [tuita](${LINKS.tuita})`,
 		`- [Download Duvet](${LINKS.duvetDownload})`,
 		`- [Email](mailto:${LINKS.email})`,
-		`- [RSS feed](${absolute('/rss.xml')})`,
+		`- [RSS feed](${absolute('/rss.xml')}), [in Spanish](${absolute(localize('/rss.xml', 'es'))})`,
 		`- [Sitemap](${absolute('/sitemap.xml')})`,
 		''
 	].join('\n');

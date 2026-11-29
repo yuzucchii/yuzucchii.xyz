@@ -1,34 +1,35 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import DuvetCard from '$lib/components/DuvetCard.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import TuitaEmbed from '$lib/components/TuitaEmbed.svelte';
+	import { contact } from '$lib/copy/contact';
+	import { langOf } from '$lib/i18n';
 	import { LINKS } from '$lib/site';
+	import { contactGraph } from '$lib/structured-data';
+
+	const lang = $derived(langOf(page.url.pathname));
+	const t = $derived(contact[lang]);
 </script>
 
-<Seo
-	title="yuzucchii: contact"
-	description="Talk to me on Duvet. It's the platform I built, so it's where I answer first."
-	path="/contact"
-/>
+<Seo title={t.seoTitle} description={t.description} path="/contact" jsonLd={contactGraph(lang, t.seoTitle, t.description)} />
 
 <section class="wrap contact" aria-labelledby="page-title">
 	<div class="contact-text">
-		<p class="label" style="color: var(--ink-muted); text-transform: uppercase;">Contact</p>
-		<h1 class="display" id="page-title">Talk to me on Duvet.</h1>
-		<p class="lead">
-			It's the platform I built, so it's where I answer first. Scan my code with Duvet on your phone, or add my ID.
-		</p>
+		<p class="label" style="color: var(--ink-muted); text-transform: uppercase;">{t.eyebrow}</p>
+		<h1 class="display" id="page-title">{t.title}</h1>
+		<p class="lead">{t.lead}</p>
 		<div class="elsewhere">
-			<p class="label" style="margin: 0; color: var(--ink-muted); text-transform: uppercase;">Elsewhere</p>
+			<h2 class="label" style="margin: 0; color: var(--ink-muted); text-transform: uppercase;">{t.elsewhere}</h2>
 			<ul class="yz-links">
-				<li><a class="yz-link yz-link--muted" href="https://github.com/yuzudev">GitHub</a></li>
-				<li><a class="yz-link yz-link--muted" href="mailto:me@yuzucchii.xyz">me@yuzucchii.xyz</a></li>
-				<li><a class="yz-link yz-link--muted" href="https://github.com/sponsors/yuzudev">Sponsor on GitHub</a></li>
+				<li><a class="yz-link yz-link--muted" href={LINKS.github}>GitHub</a></li>
+				<li><a class="yz-link yz-link--muted" href="mailto:{LINKS.email}">{LINKS.email}</a></li>
+				<li><a class="yz-link yz-link--muted" href={LINKS.sponsor}>{t.sponsor}</a></li>
 				<li><a class="yz-link yz-link--muted" href={LINKS.tuita}>tuita</a></li>
-				<li><a class="yz-link yz-link--muted" href="https://x.com/_yuzucchii">X (Twitter)</a></li>
+				<li><a class="yz-link yz-link--muted" href={LINKS.x}>X (Twitter)</a></li>
 			</ul>
 		</div>
-		<TuitaEmbed view="full" title="@yuzu's profile on tuita" height={340} />
+		<TuitaEmbed view="full" title={t.tuitaFrame} height={340} />
 	</div>
 
 	<DuvetCard />

@@ -57,9 +57,9 @@
 }
 
 @media (max-width: 639px) {
-  .display { font-size: 40px; }
-  .headline { font-size: 28px; }
-  .figure { font-size: 36px; }
+  .display { font-size: 2.5rem; }
+  .headline { font-size: 1.75rem; }
+  .figure { font-size: 2.25rem; }
 }
 
 /* Button ----------------------------------------------------------------- */
@@ -421,7 +421,7 @@
   padding: var(--space-16);
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.7;
   color: var(--ink);
   tab-size: 2;

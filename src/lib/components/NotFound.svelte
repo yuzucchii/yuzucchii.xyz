@@ -1,4 +1,7 @@
 <script lang="ts">
+	import { page } from '$app/state';
+	import { errors } from '$lib/copy/errors';
+	import { langOf, localize } from '$lib/i18n';
 	import Seo from './Seo.svelte';
 
 	type Props = {
@@ -8,30 +11,24 @@
 
 	let { status = 404 }: Props = $props();
 
-	const missing = $derived(status === 404);
+	const lang = $derived(langOf(page.url.pathname));
+	const t = $derived(errors[lang]);
+	const copy = $derived(status === 404 ? t.missing : t.failed);
 </script>
 
 <!-- Not one of the approved pages: the 404 (and any other error), built from the Portfolio and Blog intros. -->
-<Seo
-	title={missing ? 'yuzucchii: page not found' : 'yuzucchii: error'}
-	description={missing ? "There's no page at this address." : 'This page failed to load.'}
-/>
+<Seo title={copy.seoTitle} description={copy.description} />
 
 <section class="wrap intro" aria-labelledby="page-title">
 	<p class="label" style="color: var(--ink-muted); text-transform: uppercase;">{status}</p>
-	{#if missing}
-		<h1 class="display" id="page-title">There's no page here.</h1>
-		<p class="lead">The address may be mistyped, or the page has moved. Everything I've made is in the portfolio.</p>
-	{:else}
-		<h1 class="display" id="page-title">This page didn't load.</h1>
-		<p class="lead">Reload it, or start again from the home page.</p>
-	{/if}
+	<h1 class="display" id="page-title">{copy.title}</h1>
+	<p class="lead">{copy.lead}</p>
 	<div class="actions">
-		<a class="yz-button yz-button--secondary" href="/portfolio"
-			>See my work<svg class="yz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"></path></svg
+		<a class="yz-button yz-button--secondary" href={localize('/portfolio', lang)}
+			>{t.seeWork}<svg class="yz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"></path></svg
 			></a
 		>
-		<a class="yz-button yz-button--ghost" href="/">About me</a>
+		<a class="yz-button yz-button--ghost" href={localize('/', lang)}>{t.home}</a>
 	</div>
 </section>
 

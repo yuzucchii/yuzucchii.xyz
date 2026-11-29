@@ -1,19 +1,23 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { page } from '$app/state';
+	import { blog } from '$lib/copy/blog';
 	import { formatDay } from '$lib/dates';
+	import { langOf } from '$lib/i18n';
 	import type { Post } from '$lib/posts';
-	import { SITE_NAME, SITE_URL, absolute } from '$lib/site';
+	import { postGraph } from '$lib/structured-data';
+	import { SITE_NAME } from '$lib/site';
 	import Seo from './Seo.svelte';
 
 	type Props = {
 		post: Post;
-		/** The post's text, in plain HTML: Prose styles paragraphs, h2/h3, lists, quotes, code and images. */
+		/** The post's text in the page's language, in plain HTML: Prose styles paragraphs, h2/h3, lists, quotes, code and images. */
 		children: Snippet;
 	};
 
 	let { post, children }: Props = $props();
 
-	const path = $derived(`/blog/${post.slug}`);
+	const lang = $derived(langOf(page.url.pathname));
 </script>
 
 <!--
@@ -21,27 +25,19 @@
 	Prose component ("the post's own title is display, outside the prose block").
 -->
 <Seo
-	title="{SITE_NAME}: {post.title}"
-	description={post.summary}
-	{path}
+	title="{SITE_NAME}: {post.title[lang]}"
+	description={post.summary[lang]}
+	path="/blog/{post.slug}"
 	type="article"
 	published={post.date}
-	jsonLd={{
-		'@context': 'https://schema.org',
-		'@type': 'BlogPosting',
-		headline: post.title,
-		description: post.summary,
-		datePublished: post.date,
-		url: absolute(path),
-		author: { '@type': 'Person', name: SITE_NAME, url: `${SITE_URL}/` }
-	}}
+	jsonLd={postGraph(lang, post)}
 />
 
 <article class="wrap post" aria-labelledby="post-title">
 	<header class="intro">
-		<p class="label" style="color: var(--ink-muted); text-transform: uppercase;">Blog</p>
-		<h1 class="display" id="post-title">{post.title}</h1>
-		<p class="data"><time datetime={post.date}>{formatDay(post.date)}</time></p>
+		<p class="label" style="color: var(--ink-muted); text-transform: uppercase;">{blog[lang].eyebrow}</p>
+		<h1 class="display" id="post-title">{post.title[lang]}</h1>
+		<p class="data"><time datetime={post.date}>{formatDay(post.date, lang)}</time></p>
 	</header>
 	<div class="yz-prose">
 		{@render children()}

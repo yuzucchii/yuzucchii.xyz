@@ -1,7 +1,12 @@
 <script lang="ts">
+	import { page } from '$app/state';
+	import { contact } from '$lib/copy/contact';
 	import { DUVET_CODE_DOTS } from '$lib/duvet-code';
+	import { langOf } from '$lib/i18n';
 	import { DUVET_ID, LINKS } from '$lib/site';
 	import CopyButton from './CopyButton.svelte';
+
+	const t = $derived(contact[langOf(page.url.pathname)].card);
 </script>
 
 <!--
@@ -22,7 +27,7 @@
 			height="24"
 		/>Duvet
 	</p>
-	<div class="yz-qr" role="img" aria-label="yuzucchii's Duvet code: a QR code of their Duvet user ID">
+	<div class="yz-qr" role="img" aria-label={t.code}>
 		<svg class="yz-qr__code" viewBox="0 0 200 200" aria-hidden="true">
 			<path class="yz-qr__dot" d={DUVET_CODE_DOTS}></path>
 			<rect class="yz-qr__eye" x="0" y="0" width="42.42" height="42.42"></rect><rect class="yz-qr__eye-hole" x="6.06" y="6.06" width="30.3" height="30.3"></rect><rect class="yz-qr__eye-pupil" x="12.12" y="12.12" width="18.18" height="18.18"></rect>
@@ -42,12 +47,12 @@
 		<p class="yz-duvet-card__handle title" id="duvet-handle">yuzucchii</p>
 		<p class="yz-duvet-card__id">
 			<span>{DUVET_ID}</span>
-			<CopyButton value={DUVET_ID} label="Copy Duvet ID" />
+			<CopyButton value={DUVET_ID} label={t.copy} done={t.copied} />
 		</p>
 	</div>
 	<a class="yz-button yz-button--duvet" href={LINKS.duvetDownload}
-		>Get Duvet<svg class="yz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"></path></svg
+		>{t.get}<svg class="yz-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 14 14 6M7 6h7v7"></path></svg
 		></a
 	>
-	<p class="yz-duvet-card__hint">In Duvet on your phone, open Friends and tap the scan button.</p>
+	<p class="yz-duvet-card__hint">{t.hint}</p>
 </section>

@@ -1,4 +1,6 @@
+# Every crawler is welcome, search and AI alike, and so is using what's here to answer questions or train models.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://yuzucchii.xyz/sitemap.xml

@@ -76,7 +76,7 @@
   --radius-person: 9999px;
   --blur-glass: 24px;
   --opacity-grain: 0.05;
-  --size-measure: 680px;
+  --size-measure: 42.5rem;
   --size-page: 1120px;
   --size-hit: 44px;
   --size-icon: 20px;
@@ -84,22 +84,22 @@
   --size-qr: 200px;
   --font-slab: "Zilla Slab", Rockwell, "Roboto Slab", Georgia, serif;
   --font-mono: "Martian Mono", ui-monospace, Menlo, monospace;
-  --text-display: 600 64px/1 var(--font-slab);
-  --text-headline: 600 36px/1.1 var(--font-slab);
-  --text-title: 600 22px/1.25 var(--font-slab);
-  --text-lead: 400 21px/1.5 var(--font-slab);
-  --text-body: 400 18px/1.6 var(--font-slab);
-  --text-small: 400 15px/1.5 var(--font-slab);
-  --text-figure: 500 48px/1 var(--font-mono);
-  --text-data: 400 14px/1.5 var(--font-mono);
-  --text-label: 500 12px/1.4 var(--font-mono);
+  --text-display: 600 4rem/1 var(--font-slab);
+  --text-headline: 600 2.25rem/1.1 var(--font-slab);
+  --text-title: 600 1.375rem/1.25 var(--font-slab);
+  --text-lead: 400 1.3125rem/1.5 var(--font-slab);
+  --text-body: 400 1.125rem/1.6 var(--font-slab);
+  --text-small: 400 0.9375rem/1.5 var(--font-slab);
+  --text-figure: 500 3rem/1 var(--font-mono);
+  --text-data: 400 0.875rem/1.5 var(--font-mono);
+  --text-label: 500 0.75rem/1.4 var(--font-mono);
 }
-.display { font-family: var(--font-slab); font-size: 64px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
-.headline { font-family: var(--font-slab); font-size: 36px; line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
-.title { font-family: var(--font-slab); font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
-.lead { font-family: var(--font-slab); font-size: 21px; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
-.body { font-family: var(--font-slab); font-size: 18px; line-height: 1.6; font-weight: 400; letter-spacing: 0; }
-.small { font-family: var(--font-slab); font-size: 15px; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
-.figure { font-family: var(--font-mono); font-size: 48px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; }
-.data { font-family: var(--font-mono); font-size: 14px; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
-.label { font-family: var(--font-mono); font-size: 12px; line-height: 1.4; font-weight: 500; letter-spacing: 0.08em; }
+.display { font-family: var(--font-slab); font-size: 4rem; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
+.headline { font-family: var(--font-slab); font-size: 2.25rem; line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; }
+.title { font-family: var(--font-slab); font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+.lead { font-family: var(--font-slab); font-size: 1.3125rem; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+.body { font-family: var(--font-slab); font-size: 1.125rem; line-height: 1.6; font-weight: 400; letter-spacing: 0; }
+.small { font-family: var(--font-slab); font-size: 0.9375rem; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+.figure { font-family: var(--font-mono); font-size: 3rem; line-height: 1; font-weight: 500; letter-spacing: -0.03em; }
+.data { font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.5; font-weight: 400; letter-spacing: 0; }
+.label { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.4; font-weight: 500; letter-spacing: 0.08em; }

@@ -34,5 +34,8 @@ export const SHARE_IMAGE = {
 	url: absolute('/images/og.jpg'),
 	width: 1200,
 	height: 630,
-	alt: "Duvet for Mac, dark theme: a design team's channel mid-conversation"
+	alt: {
+		en: "Duvet for Mac, dark theme: a design team's channel mid-conversation",
+		es: 'Duvet para Mac, tema oscuro: el canal de un equipo de diseño en plena conversación'
+	}
 } as const;

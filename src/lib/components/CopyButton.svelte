@@ -4,11 +4,13 @@
 		value: string;
 		/** The button's name, for example "Copy Duvet ID". */
 		label: string;
+		/** What screen readers hear once it's copied, for example "Copied". */
+		done: string;
 	};
 
-	let { value, label }: Props = $props();
+	let { value, label, done }: Props = $props();
 
-	// After a copy the button shows its check and says "Copied" for 1.6 s (Button README).
+	// After a copy the button shows its check for 1.6 s (Button README), and the status below says so.
 	let copied = $state(false);
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
@@ -29,7 +31,7 @@
 <button
 	class="yz-button yz-button--ghost yz-button--icon"
 	type="button"
-	aria-label={copied ? 'Copied' : label}
+	aria-label={label}
 	data-state={copied ? 'done' : 'idle'}
 	onclick={copy}
 >
@@ -38,3 +40,5 @@
 	>
 	<svg class="yz-icon yz-icon-done" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"></path></svg>
 </button>
+<!-- A live region that's always there, so the change is read out; a changed button name often isn't. -->
+<span class="yz-visually-hidden" role="status">{copied ? done : ''}</span>

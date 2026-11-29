@@ -1,52 +1,55 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import Seo from '$lib/components/Seo.svelte';
-	import { formatDay } from '$lib/dates';
-	import { posts } from '$lib/posts';
 	import TuitaEmbed from '$lib/components/TuitaEmbed.svelte';
+	import { blog } from '$lib/copy/blog';
+	import { formatDay } from '$lib/dates';
+	import { langOf, localize } from '$lib/i18n';
+	import { posts } from '$lib/posts';
 	import { LINKS } from '$lib/site';
+	import { blogGraph } from '$lib/structured-data';
+
+	const lang = $derived(langOf(page.url.pathname));
+	const t = $derived(blog[lang]);
 </script>
 
-<Seo
-	title="yuzucchii: blog"
-	description="Writing on software, design and how things are built. Strong opinions in plain words."
-	path="/blog"
-/>
+<Seo title={t.seoTitle} description={t.description} path="/blog" jsonLd={blogGraph(lang, t.seoTitle, t.description, posts)} />
 
 <section class="wrap intro" aria-labelledby="page-title">
-	<p class="label" style="color: var(--ink-muted); text-transform: uppercase;">Blog</p>
-	<h1 class="display" id="page-title">Writing</h1>
-	<p class="lead">On software, design and how things are built. Strong opinions in plain words.</p>
+	<p class="label" style="color: var(--ink-muted); text-transform: uppercase;">{t.eyebrow}</p>
+	<h1 class="display" id="page-title">{t.title}</h1>
+	<p class="lead">{t.lead}</p>
 </section>
 
-<section class="wrap" aria-label="Posts">
+<section class="wrap" aria-label={t.postsLabel}>
 	<div class="list">
 		{#if posts.length}
 			<ul class="yz-posts">
 				{#each posts as post (post.slug)}
 					<li>
-						<a class="yz-post__link" href="/blog/{post.slug}">
-							<span class="yz-post__date data">{formatDay(post.date)}</span>
-							<span class="yz-post__title title">{post.title}</span>
-							<span class="yz-post__summary">{post.summary}</span>
+						<a class="yz-post__link" href={localize(`/blog/${post.slug}`, lang)}>
+							<span class="yz-post__date data">{formatDay(post.date, lang)}</span>
+							<span class="yz-post__title title">{post.title[lang]}</span>
+							<span class="yz-post__summary">{post.summary[lang]}</span>
 						</a>
 					</li>
 				{/each}
 			</ul>
 		{:else}
-			<p class="empty body">Nothing published yet. The first post is on its way.</p>
+			<p class="empty body">{t.empty}</p>
 		{/if}
 		<p class="follow small" style="margin: 0;">
-			<a class="yz-link yz-link--muted" href="/rss.xml">Follow along with RSS</a>
+			<a class="yz-link yz-link--muted" href={localize('/rss.xml', lang)}>{t.follow}</a>
 		</p>
 	</div>
 </section>
 
 <section class="wrap tuits" aria-labelledby="tuits-title">
-	<h2 class="title" id="tuits-title">Short ones, on tuita</h2>
-	<p class="body">The thoughts that don't need a post. My newest tuits, straight from tuita.</p>
-	<TuitaEmbed view="posts" title="Posts by @yuzu on tuita" height={720} />
+	<h2 class="title" id="tuits-title">{t.tuita.title}</h2>
+	<p class="body">{t.tuita.body}</p>
+	<TuitaEmbed view="posts" title={t.tuita.frame} height={720} />
 	<p class="small" style="margin: 0;">
-		<a class="yz-link yz-link--muted" href={LINKS.tuita}>Every tuit on tuita</a>
+		<a class="yz-link yz-link--muted" href={LINKS.tuita}>{t.tuita.all}</a>
 	</p>
 </section>
 

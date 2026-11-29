@@ -1,10 +1,15 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { browser } from '$app/environment';
+	import { page } from '$app/state';
+	import { common } from '$lib/copy/common';
+	import { langOf } from '$lib/i18n';
 	import { THEME_KEY, storedThemeMode, type ThemeMode } from '$lib/theme';
 
 	const MODES: ThemeMode[] = ['system', 'light', 'dark'];
 	const STEPS: Record<string, number> = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 };
+
+	const t = $derived(common[langOf(page.url.pathname)].theme);
 
 	// The prerendered page always marks System, the default. In the browser, a stored choice is
 	// marked before first paint by the script under the switch, and the app starts from it too.
@@ -12,12 +17,13 @@
 	const options: HTMLButtonElement[] = [];
 	let prefersLight: MediaQueryList | undefined;
 
+	// Matches each option by its data-mode, not its name, which is in the page's language.
 	const PRESELECT =
 		'<script>(() => {' +
 		"let mode = 'system';" +
 		`try { const stored = localStorage.getItem('${THEME_KEY}'); if (stored === 'light' || stored === 'dark') mode = stored; } catch {}` +
 		'for (const option of document.currentScript.previousElementSibling.children) {' +
-		"const on = option.getAttribute('aria-label').toLowerCase() === mode;" +
+		'const on = option.dataset.mode === mode;' +
 		"option.setAttribute('aria-checked', String(on)); option.tabIndex = on ? 0 : -1; }" +
 		'})();</' +
 		'script>';
@@ -61,13 +67,14 @@
 	});
 </script>
 
-<div class="yz-theme" role="radiogroup" aria-label="Theme">
+<div class="yz-theme" role="radiogroup" aria-label={t.label}>
 	<button
 		bind:this={options[0]}
 		class="yz-theme__option"
 		type="button"
 		role="radio"
-		aria-label="System"
+		data-mode="system"
+		aria-label={t.system}
 		aria-checked={mode === 'system'}
 		tabindex={mode === 'system' ? 0 : -1}
 		onclick={() => pick('system')}
@@ -83,7 +90,8 @@
 		class="yz-theme__option"
 		type="button"
 		role="radio"
-		aria-label="Light"
+		data-mode="light"
+		aria-label={t.light}
 		aria-checked={mode === 'light'}
 		tabindex={mode === 'light' ? 0 : -1}
 		onclick={() => pick('light')}
@@ -101,7 +109,8 @@
 		class="yz-theme__option"
 		type="button"
 		role="radio"
-		aria-label="Dark"
+		data-mode="dark"
+		aria-label={t.dark}
 		aria-checked={mode === 'dark'}
 		tabindex={mode === 'dark' ? 0 : -1}
 		onclick={() => pick('dark')}

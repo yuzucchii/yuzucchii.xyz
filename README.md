@@ -18,18 +18,29 @@ bun run preview    # serves the build locally
 
 ## Where things are
 
-- `src/routes/`: `+layout.svelte` (fonts, styles, skip link, Nav, `<main>`, Footer), `+page.svelte` (About), `portfolio/`, `blog/`, `contact/`, `404/` (becomes `build/404.html`), `+error.svelte`, and the generated `rss.xml`, `sitemap.xml` and `llms.txt`.
-- `src/lib/styles/`: `tokens.css` (copied as is), `components.css` (the design system's `bundle.css` without its Google Fonts `@import`; every class starts with `yz-`) and `site.css` (the rules all four designs repeat).
-- `src/lib/components/`: Nav, ThemeSwitch, Footer, Carousel, DuvetCard (the QR tile), CopyButton, TuitaEmbed (tuita's post and profile iframes), Seo (title, description, canonical, Open Graph, Twitter, JSON-LD), NotFound (the 404) and PostPage (a real post).
-- `src/lib/duvet-screens.ts`: the carousel's slides. `src/lib/posts.ts`: the blog. `src/lib/site.ts`: site URL, links, the Duvet ID and the share image.
+- `src/routes/`: `+layout.svelte` (fonts, styles, skip link, Nav, `<main>`, Footer), `[[lang=lang]]/` (every page in both languages: `+page.svelte` (About), `portfolio/`, `blog/`, `contact/` and the generated `rss.xml`), `404/` (becomes `build/404.html`), `+error.svelte`, and the generated `sitemap.xml` and `llms.txt`.
+- `src/lib/styles/`: `tokens.css` (copied as is, except type sizes in rem), `components.css` (the design system's `bundle.css` without its Google Fonts `@import`; every class starts with `yz-`) and `site.css` (the rules all four designs repeat).
+- `src/lib/components/`: Nav (with the language link), ThemeSwitch, Footer, Carousel, DuvetCard (the QR tile), CopyButton, TuitaEmbed (tuita's post and profile iframes), ReachBand (the "reach me on Duvet" band closing About and Portfolio), Seo (title, description, canonical, hreflang, Open Graph, Twitter, JSON-LD), NotFound (the 404) and PostPage (a real post).
+- `src/lib/i18n.ts`: the two languages and their paths. `src/lib/copy/`: every page's words, English and Spanish side by side. `src/lib/structured-data.ts`: each page's JSON-LD.
+- `src/lib/duvet-screens.ts`: the carousel's slides. `src/lib/posts.ts`: the blog. `src/lib/figures.ts`: the portfolio's numbers. `src/lib/site.ts`: site URL, links, the Duvet ID and the share image.
 - `static/`: images, `robots.txt`, `_headers` (Cloudflare caching), favicons. `scripts/images.sh` makes the images; `assets/avatar.jpg` is the avatar's original.
+
+## English and Spanish
+
+Every page exists twice: English at the root (`/portfolio`) and Spanish under `/es` (`/es/portfolio`), from the same route in `src/routes/[[lang=lang]]/` (the matcher, `src/params/lang.ts`, accepts only `es`). A page finds its language from its path (`langOf` in `src/lib/i18n.ts`) and reads its words from `src/lib/copy/<page>.ts`, where the Spanish object is typed as the English one: `bun run check` fails if a string is missing in either. The Spanish is written for Latin America, Colombian usage, with tú, and in the masculine where it speaks of me.
+
+Nothing redirects by browser language. The nav links each page to its twin, named in its own language; `<html lang>` is set per page (`hooks.server.ts`, then the layout on client navigation); and the head and `sitemap.xml` list both versions with `hreflang` and `x-default` (English). Numbers and dates follow the language: "335,874" and "28 Nov 2026", "335.874" and "28 nov 2026". Each language has its own feed: `/rss.xml` and `/es/rss.xml`. Duvet's apps are in English only, so the Spanish copy names their screens in English ("abre Friends").
+
+To add a string, add it to both objects in the page's copy file. To add a page, put it under `[[lang=lang]]/`, give it a copy file, and add its English path to `pages` in `sitemap.xml/+server.ts`.
+
+## Theme
 
 Pages read their theme from `data-theme` on `<html>`. A small script in `src/app.html` sets it before first paint from localStorage `yz-theme` (`system`, `light` or `dark`; `system` by default, resolved with `prefers-color-scheme`), and ThemeSwitch updates and stores it. The footer's "Built" line takes the build day (in Colombia) and the short commit hash, or "local" when the checkout has no commits.
 
 ## Add a screenshot to the carousel
 
 1. Put the originals in `../screenshots/duvet/`: `<name>-dark-bg.png` and `<name>-light-bg.png`, 3840×2400, sRGB.
-2. Add a slide to `src/lib/duvet-screens.ts`, where it should appear: an `id`, `dark` and `light` (each the image's base name, such as `mac-chat-dark`, and its alt text) and a one-line `caption`. Eight slides at most; the counter and the bars follow the list.
+2. Add a slide to `src/lib/duvet-screens.ts`, where it should appear: an `id`, `dark` and `light` (each the image's base name, such as `mac-chat-dark`, on its own `src: '…'` line, and its alt text in English and Spanish) and a one-line `caption` in both. Each slide is a figure with its caption, so screen readers and text-only readers get every screen, not only the one showing. Eight slides at most; the counter and the bars follow the list.
 3. Run `bun run images` (`SCREENSHOTS=/other/folder bun run images` for originals elsewhere). It makes each listed image 1280, 1920 and 2880 px wide in `static/images/duvet/`, after emptying that folder, and stops if an original is missing.
 4. `bun run build`. The build fails if a listed image is missing, because the prerender follows every `srcset`.
 
@@ -41,29 +52,42 @@ The code on /contact is the Duvet code of `DUVET_ID` (`src/lib/site.ts`): the QR
 
 ## Add a post
 
+Every post is written in both languages.
+
 1. Add it to `all` in `src/lib/posts.ts`:
 
    ```ts
-   { slug: 'why-duvet', title: "Why I'm building Duvet", summary: 'What Duvet is for, and what it will never do.', date: '2026-12-01' },
+   {
+   	slug: 'why-duvet',
+   	title: { en: "Why I'm building Duvet", es: 'Por qué estoy construyendo Duvet' },
+   	summary: { en: 'What Duvet is for, and what it will never do.', es: 'Para qué es Duvet, y lo que nunca va a hacer.' },
+   	date: '2026-12-01'
+   },
    ```
 
-2. Create `src/routes/blog/<slug>/+page.svelte` and write the post in plain HTML. Prose styles paragraphs, `h2`/`h3`, lists, quotes, inline code and images:
+2. Create `src/routes/[[lang=lang]]/blog/<slug>/+page.svelte` and write the post in plain HTML, Spanish first. Prose styles paragraphs, `h2`/`h3`, lists, quotes, inline code and images:
 
    ```svelte
    <script lang="ts">
+   	import { page } from '$app/state';
    	import PostPage from '$lib/components/PostPage.svelte';
+   	import { langOf } from '$lib/i18n';
    	import { getPost } from '$lib/posts';
 
    	const post = getPost('why-duvet');
+   	const lang = $derived(langOf(page.url.pathname));
    </script>
 
    <PostPage {post}>
-   	<p>…</p>
-   	<h2>…</h2>
+   	{#if lang === 'es'}
+   		<p>…</p>
+   	{:else}
+   		<p>…</p>
+   	{/if}
    </PostPage>
    ```
 
-3. Build. The post is listed on `/blog` and lands in `/rss.xml`, `/sitemap.xml` and `/llms.txt`.
+3. Build. The post is listed on `/blog` and `/es/blog` and lands in both feeds, `/sitemap.xml` and `/llms.txt`.
 
 The build fails on a link to an anchor that doesn't exist.
 
@@ -97,7 +121,7 @@ Pages serves `build/404.html` for unknown paths with a 404 status, serves `/port
 
 ## Numbers to refresh by hand
 
-Dated 28 Nov 2026 in the copy: 335,874 lines of code, 333 GitHub stars, 3,216 npm installs (21–27 Nov 2026).
+In `src/lib/figures.ts`, each with the day it was measured; both languages format them from there. As of 28 Nov 2026: 335,874 lines of code, 333 GitHub stars, 3,216 npm installs (21–27 Nov 2026), €2,000 raised.
 
 No placeholder is left in the copy. Left out on purpose, for now: the "Listens to" and "Off screen" lines of About's short version, and the "People on Duvet" stat.
 
@@ -108,3 +132,7 @@ No placeholder is left in the copy. Left out on purpose, for now: the "Listens t
 - Between about 740 and 1060 px wide, "335,874" ran into the next stat, so the Duvet stats use a 14rem column minimum from 640 px up; the 1440 px layout is unchanged.
 - Without JavaScript, the nav keeps its glass, the carousel scrolls sideways, and the theme switch, carousel buttons and copy button (which need a script) are hidden. The site is dark without JavaScript.
 - The favicon and Apple touch icon are the avatar.
+- The Spanish version: the nav's language link ("Español" or "English", right of the menu), whose labels never break inside and whose list wraps whole links on a narrow phone. At 320 px the theme switch drops to its own row.
+- Portfolio ends with the About page's "reach me on Duvet" band (`ReachBand.svelte`), so the page that shows the work says how to reach me, and both bands add a line with my email. Contact's "Elsewhere" is an `h2`, styled as before.
+- Type sizes are in rem (the same at the default 16 px), so text grows with the reader's browser font setting; `--size-measure` is 42.5rem so lines keep their length in characters.
+- Accessibility and text-only readers: each carousel slide is a figure with its caption (hidden from sight), exposed until the script runs, then only the current one; moving it is read out ("Screen 3 of 8: …"). The copy button says "Copied" through a status region. "Source", "Download" and Seyfert's "GitHub" carry hidden words that finish them ("Source code of Duvet, on GitHub").

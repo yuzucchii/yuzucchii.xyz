@@ -1,13 +1,22 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { common } from '$lib/copy/common';
+	import { LANG_NAMES, langOf, localize, unlocalize } from '$lib/i18n';
 	import ThemeSwitch from './ThemeSwitch.svelte';
 
+	const lang = $derived(langOf(page.url.pathname));
+	const other = $derived(lang === 'en' ? 'es' : 'en');
+	const t = $derived(common[lang]);
+
 	const LINKS = [
-		{ href: '/', label: 'About' },
-		{ href: '/portfolio', label: 'Portfolio' },
-		{ href: '/blog', label: 'Blog' },
-		{ href: '/contact', label: 'Contact' }
-	];
+		{ path: '/', key: 'about' },
+		{ path: '/portfolio', key: 'portfolio' },
+		{ path: '/blog', key: 'blog' },
+		{ path: '/contact', key: 'contact' }
+	] as const;
+
+	// The page in the other language. The 404 and error pages have no twin, so they offer the other home page.
+	const here = $derived(page.error || page.route.id === '/404' ? '/' : unlocalize(page.url.pathname));
 
 	// Glass only once content scrolls under the nav: the sentinel marks the top of the page.
 	let glass = $state(false);
@@ -25,20 +34,22 @@
 <div class="sentinel" bind:this={sentinel} aria-hidden="true"></div>
 <header class={['yz-nav', glass && 'yz-nav--glass']}>
 	<div class="yz-nav__inner">
-		<a class="yz-nav__mark title" href="/">yuzucchii</a>
-		<nav class="yz-nav__menu" aria-label="Main">
+		<a class="yz-nav__mark title" href={localize('/', lang)}>yuzucchii</a>
+		<nav class="yz-nav__menu" aria-label={t.navLabel}>
 			<ul class="yz-nav__links">
-				{#each LINKS as link (link.href)}
+				{#each LINKS as link (link.path)}
 					<li>
 						<a
 							class="yz-nav__link"
-							href={link.href}
-							aria-current={page.url.pathname === link.href ? 'page' : undefined}>{link.label}</a
+							href={localize(link.path, lang)}
+							aria-current={unlocalize(page.url.pathname) === link.path ? 'page' : undefined}>{t.nav[link.key]}</a
 						>
 					</li>
 				{/each}
 			</ul>
 		</nav>
+		<!-- Not in the approved design: the same page in the other language, named in that language. -->
+		<a class="yz-nav__link lang" href={localize(here, other)} hreflang={other} lang={other}>{LANG_NAMES[other]}</a>
 		<ThemeSwitch />
 	</div>
 </header>
@@ -52,5 +63,23 @@
 		width: 1px;
 		height: 1px;
 		pointer-events: none;
+	}
+
+	/* Not in the approved design, which had one language. Labels never break inside ("Sobre mí");
+	   on a narrow phone the list wraps whole links instead. */
+	.yz-nav__link {
+		white-space: nowrap;
+	}
+	.yz-nav__links {
+		flex-wrap: wrap;
+	}
+	/* On phones, the mark, the language link and the theme switch share the first row from 375px up. */
+	@container (max-width: 639px) {
+		.yz-nav__inner {
+			column-gap: var(--space-8);
+		}
+		.lang {
+			padding: 0 var(--space-8);
+		}
 	}
 </style>

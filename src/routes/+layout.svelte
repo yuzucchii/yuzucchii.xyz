@@ -12,14 +12,25 @@
 	import '$lib/styles/components.css';
 	import '$lib/styles/site.css';
 	import type { Snippet } from 'svelte';
+	import { page } from '$app/state';
 	import Footer from '$lib/components/Footer.svelte';
 	import Nav from '$lib/components/Nav.svelte';
+	import { common } from '$lib/copy/common';
+	import { langOf } from '$lib/i18n';
 
 	let { children }: { children: Snippet } = $props();
+
+	const lang = $derived(langOf(page.url.pathname));
+
+	// The server sets <html lang> on each page (hooks.server.ts); keep it right when the app moves
+	// between the English and Spanish pages without a reload.
+	$effect(() => {
+		document.documentElement.lang = lang;
+	});
 </script>
 
 <div class="page yz-root yz-grain">
-	<a class="skip-link yz-button yz-button--secondary" href="#main">Skip to content</a>
+	<a class="skip-link yz-button yz-button--secondary" href="#main">{common[lang].skip}</a>
 	<Nav />
 	<main id="main" style="flex-grow: 1;">
 		{@render children()}

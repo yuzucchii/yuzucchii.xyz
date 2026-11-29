@@ -15,7 +15,8 @@ const config = {
 		// Inline all CSS into each page: no stylesheet request before first paint.
 		inlineStyleThreshold: Infinity,
 		prerender: {
-			entries: ['*', '/404', '/llms.txt', '/rss.xml', '/sitemap.xml']
+			// The Spanish pages are reached from the language link on every English page; the feed has no link but the head's.
+			entries: ['*', '/404', '/llms.txt', '/rss.xml', '/sitemap.xml', '/es', '/es/rss.xml']
 		}
 	}
 };
