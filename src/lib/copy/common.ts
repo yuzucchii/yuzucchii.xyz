@@ -1,4 +1,4 @@
-import type { Lang } from '$lib/i18n';
+import type { Lang } from '#lib/i18n.ts';
 
 /** Words every page shares: the skip link, the nav, the theme switch and the footer. */
 const en = {

@@ -1,4 +1,4 @@
-import type { Lang } from '$lib/i18n';
+import type { Lang } from '#lib/i18n.ts';
 
 /** Contact: /contact and /es/contact, with the Duvet card. */
 const en = {

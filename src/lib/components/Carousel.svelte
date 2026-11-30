@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { portfolio } from '$lib/copy/portfolio';
-	import { duvetScreens, screenSrcset, screenUrl } from '$lib/duvet-screens';
-	import { langOf } from '$lib/i18n';
+	import { portfolio } from '#lib/copy/portfolio.ts';
+	import { duvetScreens, screenSrcset, screenUrl } from '#lib/duvet-screens.ts';
+	import { langOf } from '#lib/i18n.ts';
 
 	// The slide's width on /portfolio: the page column minus the Duvet card's padding (see the page's CSS).
 	const SIZES = '(max-width: 639px) calc(100vw - 80px), (max-width: 1183px) calc(100vw - 160px), 1024px';

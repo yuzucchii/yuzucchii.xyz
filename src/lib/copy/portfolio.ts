@@ -1,6 +1,6 @@
-import { formatDay, formatDays } from '$lib/dates';
-import { FIGURES } from '$lib/figures';
-import { formatNumber, type Lang } from '$lib/i18n';
+import { formatDay, formatDays } from '#lib/dates.ts';
+import { FIGURES } from '#lib/figures.ts';
+import { formatNumber, type Lang } from '#lib/i18n.ts';
 
 const { duvetLines, duvetRaised, seyfertInstalls, seyfertStars } = FIGURES;
 

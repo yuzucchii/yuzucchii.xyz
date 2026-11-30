@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { common } from '$lib/copy/common';
-	import { langOf, localize } from '$lib/i18n';
-	import { LINKS } from '$lib/site';
+	import { common } from '#lib/copy/common.ts';
+	import { langOf, localize } from '#lib/i18n.ts';
+	import { LINKS } from '#lib/site.ts';
 
 	const lang = $derived(langOf(page.url.pathname));
 	const t = $derived(common[lang].reach);

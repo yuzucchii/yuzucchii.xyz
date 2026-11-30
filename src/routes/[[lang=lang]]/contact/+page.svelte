@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import DuvetCard from '$lib/components/DuvetCard.svelte';
-	import Seo from '$lib/components/Seo.svelte';
-	import TuitaEmbed from '$lib/components/TuitaEmbed.svelte';
-	import { contact } from '$lib/copy/contact';
-	import { langOf } from '$lib/i18n';
-	import { LINKS } from '$lib/site';
-	import { contactGraph } from '$lib/structured-data';
+	import DuvetCard from '#lib/components/DuvetCard.svelte';
+	import Seo from '#lib/components/Seo.svelte';
+	import TuitaEmbed from '#lib/components/TuitaEmbed.svelte';
+	import { contact } from '#lib/copy/contact.ts';
+	import { langOf } from '#lib/i18n.ts';
+	import { LINKS } from '#lib/site.ts';
+	import { contactGraph } from '#lib/structured-data.ts';
 
 	const lang = $derived(langOf(page.url.pathname));
 	const t = $derived(contact[lang]);

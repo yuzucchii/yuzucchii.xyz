@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
-	import { common } from '$lib/copy/common';
-	import { langOf } from '$lib/i18n';
-	import { THEME_KEY, storedThemeMode, type ThemeMode } from '$lib/theme';
+	import { common } from '#lib/copy/common.ts';
+	import { langOf } from '#lib/i18n.ts';
+	import { THEME_KEY, storedThemeMode, type ThemeMode } from '#lib/theme.ts';
 
 	const MODES: ThemeMode[] = ['system', 'light', 'dark'];
 	const STEPS: Record<string, number> = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 };

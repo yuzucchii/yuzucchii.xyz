@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { LANGS, OG_LOCALES, langOf, localize } from '$lib/i18n';
-	import { FEED, SHARE_IMAGE, SITE_NAME, absolute } from '$lib/site';
+	import { LANGS, OG_LOCALES, langOf, localize } from '#lib/i18n.ts';
+	import { FEED, SHARE_IMAGE, SITE_NAME, absolute } from '#lib/site.ts';
 
 	type Props = {
 		title: string;

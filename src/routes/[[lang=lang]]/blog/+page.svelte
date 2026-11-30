@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Seo from '$lib/components/Seo.svelte';
-	import TuitaEmbed from '$lib/components/TuitaEmbed.svelte';
-	import { blog } from '$lib/copy/blog';
-	import { formatDay } from '$lib/dates';
-	import { langOf } from '$lib/i18n';
-	import { postPath, posts } from '$lib/posts';
-	import { FEED, LINKS } from '$lib/site';
-	import { blogGraph } from '$lib/structured-data';
+	import Seo from '#lib/components/Seo.svelte';
+	import TuitaEmbed from '#lib/components/TuitaEmbed.svelte';
+	import { blog } from '#lib/copy/blog.ts';
+	import { formatDay } from '#lib/dates.ts';
+	import { langOf } from '#lib/i18n.ts';
+	import { postPath, posts } from '#lib/posts.ts';
+	import { FEED, LINKS } from '#lib/site.ts';
+	import { blogGraph } from '#lib/structured-data.ts';
 
 	const lang = $derived(langOf(page.url.pathname));
 	const t = $derived(blog[lang]);

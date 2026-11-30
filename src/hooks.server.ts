@@ -1,5 +1,5 @@
-import type { Handle } from '@sveltejs/kit';
-import { langOf } from '$lib/i18n';
+import type { Handle } from '@sveltejs/kit/hooks';
+import { langOf } from '#lib/i18n.ts';
 
 // Preload the two faces that set most of the words: Zilla Slab 400 for reading, 600 for headings.
 // Everything on the site is in the latin subset; the other subsets load only if a page needs them.

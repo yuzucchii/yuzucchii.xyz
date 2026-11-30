@@ -1,4 +1,4 @@
-import type { Lang } from '$lib/i18n';
+import type { Lang } from '#lib/i18n.ts';
 
 /** The 404 and error page (NotFound.svelte). build/404.html is the English one, served for any unknown path. */
 const en = {

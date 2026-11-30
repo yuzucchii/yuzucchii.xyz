@@ -1,4 +1,5 @@
 import { execSync } from 'node:child_process';
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
@@ -32,7 +33,23 @@ function commit(): string {
 }
 
 export default defineConfig({
-	plugins: [sveltekit()],
+	plugins: [
+		sveltekit({
+			compilerOptions: {
+				runes: true
+			},
+			// Every route is prerendered (src/routes/+layout.ts), so the whole site is files in build/.
+			adapter: adapter({ pages: 'build', assets: 'build', strict: true }),
+			// Absolute asset URLs, so build/404.html works when it's served for any path.
+			paths: { relative: false },
+			// Inline all CSS into each page: no stylesheet request before first paint.
+			inlineStyleThreshold: Infinity,
+			prerender: {
+				// The Spanish pages are reached from the language link on every English page; the feed has no link but the head's.
+				entries: ['*', '/404', '/llms.txt', '/rss.xml', '/sitemap.xml', '/es']
+			}
+		})
+	],
 	define: {
 		__BUILD_TIME__: JSON.stringify(builtAt.toISOString()),
 		__BUILD_DAY__: JSON.stringify(dayInColombia(builtAt)),

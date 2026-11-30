@@ -1,7 +1,7 @@
-import { formatDay } from '$lib/dates';
-import { localize } from '$lib/i18n';
-import { postPath, posts } from '$lib/posts';
-import { FEED, LINKS, absolute } from '$lib/site';
+import { formatDay } from '#lib/dates.ts';
+import { localize } from '#lib/i18n.ts';
+import { postPath, posts } from '#lib/posts.ts';
+import { FEED, LINKS, absolute } from '#lib/site.ts';
 
 export const prerender = true;
 

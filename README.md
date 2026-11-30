@@ -1,6 +1,6 @@
 # yuzucchii.xyz
 
-yuzucchii's personal site: About (`/`), Portfolio, Blog and Contact, ported from the approved designs on the yuzucchii design system. It's a static SvelteKit 2 site (Svelte 5, TypeScript, `@sveltejs/adapter-static`): every route is prerendered to a file in `build/`, and it makes no third-party requests (fonts are self-hosted; no analytics or CDNs) except the tuita iframes on /blog and /contact (`TuitaEmbed.svelte`), which the site sizes itself from their `tuita:embed-size` messages instead of loading tuita's script.
+yuzucchii's personal site: About (`/`), Portfolio, Blog and Contact, ported from the approved designs on the yuzucchii design system. It's a static SvelteKit 3 site (Svelte 5, TypeScript, `@sveltejs/adapter-static`, configured in `vite.config.ts`): every route is prerendered to a file in `build/`, and it makes no third-party requests (fonts are self-hosted; no analytics or CDNs) except the tuita iframes on /blog and /contact (`TuitaEmbed.svelte`), which the site sizes itself from their `tuita:embed-size` messages instead of loading tuita's script.
 
 ## Run it
 
@@ -27,7 +27,7 @@ bun run preview    # serves the build locally
 
 ## English and Spanish
 
-Every page exists twice: English at the root (`/portfolio`) and Spanish under `/es` (`/es/portfolio`), from the same route in `src/routes/[[lang=lang]]/` (the matcher, `src/params/lang.ts`, accepts only `es`). A page finds its language from its path (`langOf` in `src/lib/i18n.ts`) and reads its words from `src/lib/copy/<page>.ts`, where the Spanish object is typed as the English one: `bun run check` fails if a string is missing in either. The Spanish is written for Latin America, Colombian usage, with tú, and in the masculine where it speaks of me.
+Every page exists twice: English at the root (`/portfolio`) and Spanish under `/es` (`/es/portfolio`), from the same route in `src/routes/[[lang=lang]]/` (the matcher, `lang` in `src/params.ts`, accepts only `es`). A page finds its language from its path (`langOf` in `src/lib/i18n.ts`) and reads its words from `src/lib/copy/<page>.ts`, where the Spanish object is typed as the English one: `bun run check` fails if a string is missing in either. The Spanish is written for Latin America, Colombian usage, with tú, and in the masculine where it speaks of me.
 
 Nothing redirects by browser language. The nav links each page to its twin, named in its own language; `<html lang>` is set per page (`hooks.server.ts`, then the layout on client navigation); and the head and `sitemap.xml` list both versions with `hreflang` and `x-default` (English). Numbers and dates follow the language: "335,874" and "28 Nov 2026", "335.874" and "28 nov 2026". Duvet's apps are in English only, so the Spanish copy names their screens in English ("abre Friends").
 
@@ -72,8 +72,8 @@ Posts are never translated: write each one once, in English or in Spanish.
 
    ```svelte
    <script lang="ts">
-   	import PostPage from '$lib/components/PostPage.svelte';
-   	import { getPost } from '$lib/posts';
+   	import PostPage from '#lib/components/PostPage.svelte';
+   	import { getPost } from '#lib/posts.ts';
 
    	const post = getPost('why-duvet');
    </script>

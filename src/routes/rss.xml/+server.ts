@@ -1,8 +1,8 @@
-import { BUILD_TIME } from '$lib/build';
-import { rfc822 } from '$lib/dates';
-import { postPath, posts } from '$lib/posts';
-import { FEED, absolute } from '$lib/site';
-import { xml } from '$lib/xml';
+import { BUILD_TIME } from '#lib/build.ts';
+import { rfc822 } from '#lib/dates.ts';
+import { postPath, posts } from '#lib/posts.ts';
+import { FEED, absolute } from '#lib/site.ts';
+import { xml } from '#lib/xml.ts';
 
 export const prerender = true;
 

@@ -1,4 +1,4 @@
-import type { Lang } from '$lib/i18n';
+import type { Lang } from '#lib/i18n.ts';
 
 /** Blog: /blog and /es/blog, and the eyebrow on each post. */
 const en = {

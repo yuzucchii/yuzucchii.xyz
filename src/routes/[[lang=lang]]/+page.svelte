@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import ReachBand from '$lib/components/ReachBand.svelte';
-	import Seo from '$lib/components/Seo.svelte';
-	import { about } from '$lib/copy/about';
-	import { langOf, localize } from '$lib/i18n';
-	import { aboutGraph } from '$lib/structured-data';
+	import ReachBand from '#lib/components/ReachBand.svelte';
+	import Seo from '#lib/components/Seo.svelte';
+	import { about } from '#lib/copy/about.ts';
+	import { langOf, localize } from '#lib/i18n.ts';
+	import { aboutGraph } from '#lib/structured-data.ts';
 
 	const lang = $derived(langOf(page.url.pathname));
 	const t = $derived(about[lang]);

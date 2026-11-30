@@ -1,10 +1,10 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { blog } from '$lib/copy/blog';
-	import { formatDay } from '$lib/dates';
-	import type { Post } from '$lib/posts';
-	import { postGraph } from '$lib/structured-data';
-	import { SITE_NAME } from '$lib/site';
+	import { blog } from '#lib/copy/blog.ts';
+	import { formatDay } from '#lib/dates.ts';
+	import type { Post } from '#lib/posts.ts';
+	import { postGraph } from '#lib/structured-data.ts';
+	import { SITE_NAME } from '#lib/site.ts';
 	import Seo from './Seo.svelte';
 
 	type Props = {

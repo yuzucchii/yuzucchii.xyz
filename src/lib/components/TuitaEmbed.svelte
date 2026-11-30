@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { TUITA } from '$lib/site';
+	import { TUITA } from '#lib/site.ts';
 
 	type Props = {
 		/**

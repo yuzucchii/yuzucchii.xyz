@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Carousel from '$lib/components/Carousel.svelte';
-	import ReachBand from '$lib/components/ReachBand.svelte';
-	import Seo from '$lib/components/Seo.svelte';
-	import { portfolio } from '$lib/copy/portfolio';
-	import { langOf } from '$lib/i18n';
-	import { LINKS } from '$lib/site';
-	import { portfolioGraph } from '$lib/structured-data';
+	import Carousel from '#lib/components/Carousel.svelte';
+	import ReachBand from '#lib/components/ReachBand.svelte';
+	import Seo from '#lib/components/Seo.svelte';
+	import { portfolio } from '#lib/copy/portfolio.ts';
+	import { langOf } from '#lib/i18n.ts';
+	import { LINKS } from '#lib/site.ts';
+	import { portfolioGraph } from '#lib/structured-data.ts';
 
 	const lang = $derived(langOf(page.url.pathname));
 	const t = $derived(portfolio[lang]);

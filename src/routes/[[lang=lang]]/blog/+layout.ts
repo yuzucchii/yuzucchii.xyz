@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { langOf } from '$lib/i18n';
-import { posts } from '$lib/posts';
+import { langOf } from '#lib/i18n.ts';
+import { posts } from '#lib/posts.ts';
 import type { LayoutLoad } from './$types';
 
 /**

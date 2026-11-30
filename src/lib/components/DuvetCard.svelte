@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { contact } from '$lib/copy/contact';
-	import { DUVET_CODE_DOTS } from '$lib/duvet-code';
-	import { langOf } from '$lib/i18n';
-	import { DUVET_ID, LINKS } from '$lib/site';
+	import { contact } from '#lib/copy/contact.ts';
+	import { DUVET_CODE_DOTS } from '#lib/duvet-code.ts';
+	import { langOf } from '#lib/i18n.ts';
+	import { DUVET_ID, LINKS } from '#lib/site.ts';
 	import CopyButton from './CopyButton.svelte';
 
 	const t = $derived(contact[langOf(page.url.pathname)].card);

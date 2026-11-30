@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { BUILD_COMMIT, BUILD_DAY } from '$lib/build';
-	import { common } from '$lib/copy/common';
-	import { formatDay } from '$lib/dates';
-	import { langOf } from '$lib/i18n';
-	import { FEED, LINKS } from '$lib/site';
+	import { BUILD_COMMIT, BUILD_DAY } from '#lib/build.ts';
+	import { common } from '#lib/copy/common.ts';
+	import { formatDay } from '#lib/dates.ts';
+	import { langOf } from '#lib/i18n.ts';
+	import { FEED, LINKS } from '#lib/site.ts';
 
 	const lang = $derived(langOf(page.url.pathname));
 	const t = $derived(common[lang].footer);

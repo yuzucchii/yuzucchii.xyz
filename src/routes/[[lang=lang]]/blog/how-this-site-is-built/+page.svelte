@@ -1,6 +1,6 @@
 <script lang="ts">
-	import PostPage from '$lib/components/PostPage.svelte';
-	import { getPost } from '$lib/posts';
+	import PostPage from '#lib/components/PostPage.svelte';
+	import { getPost } from '#lib/posts.ts';
 
 	const post = getPost('how-this-site-is-built');
 </script>
@@ -41,7 +41,7 @@
 
 	<h2>Static, all the way down</h2>
 	<p>
-		The site is SvelteKit 2 with Svelte 5 and TypeScript, on the static adapter. Every route is prerendered at build
+		The site is SvelteKit 3 with Svelte 5 and TypeScript, on the static adapter. Every route is prerendered at build
 		time, including the ones that don't look like pages: the RSS feeds, the sitemap and <code>llms.txt</code> are
 		endpoints that run once during the build and are written out as files.
 	</p>

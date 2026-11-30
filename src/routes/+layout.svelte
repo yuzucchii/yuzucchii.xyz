@@ -8,15 +8,15 @@
 	import '@fontsource/martian-mono/400.css';
 	import '@fontsource/martian-mono/500.css';
 	// The design system, in its order: tokens, then components, then the rules all pages share.
-	import '$lib/styles/tokens.css';
-	import '$lib/styles/components.css';
-	import '$lib/styles/site.css';
+	import '#lib/styles/tokens.css';
+	import '#lib/styles/components.css';
+	import '#lib/styles/site.css';
 	import type { Snippet } from 'svelte';
 	import { page } from '$app/state';
-	import Footer from '$lib/components/Footer.svelte';
-	import Nav from '$lib/components/Nav.svelte';
-	import { common } from '$lib/copy/common';
-	import { langOf } from '$lib/i18n';
+	import Footer from '#lib/components/Footer.svelte';
+	import Nav from '#lib/components/Nav.svelte';
+	import { common } from '#lib/copy/common.ts';
+	import { langOf } from '#lib/i18n.ts';
 
 	let { children }: { children: Snippet } = $props();
 

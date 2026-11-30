@@ -1,6 +1,6 @@
-import { LANGS, localize } from '$lib/i18n';
-import { postPath, posts } from '$lib/posts';
-import { absolute } from '$lib/site';
+import { LANGS, localize } from '#lib/i18n.ts';
+import { postPath, posts } from '#lib/posts.ts';
+import { absolute } from '#lib/site.ts';
 
 export const prerender = true;
 

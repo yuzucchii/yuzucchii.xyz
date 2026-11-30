@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { errors } from '$lib/copy/errors';
-	import { langOf, localize } from '$lib/i18n';
+	import { errors } from '#lib/copy/errors.ts';
+	import { langOf, localize } from '#lib/i18n.ts';
 	import Seo from './Seo.svelte';
 
 	type Props = {

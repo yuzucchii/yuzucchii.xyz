@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { common } from '$lib/copy/common';
-	import { LANG_NAMES, langOf, localize, unlocalize } from '$lib/i18n';
+	import { common } from '#lib/copy/common.ts';
+	import { LANG_NAMES, langOf, localize, unlocalize } from '#lib/i18n.ts';
 	import ThemeSwitch from './ThemeSwitch.svelte';
 
 	const lang = $derived(langOf(page.url.pathname));
