@@ -56,6 +56,7 @@ export function GET(): Response {
 		`- [GitHub](${LINKS.github})`,
 		`- [Sponsor on GitHub](${LINKS.sponsor})`,
 		`- [X](${LINKS.x})`,
+		`- [Bluesky](${LINKS.bluesky})`,
 		`- [tuita](${LINKS.tuita})`,
 		`- [Download Duvet](${LINKS.duvetDownload})`,
 		`- [Email](mailto:${LINKS.email})`,

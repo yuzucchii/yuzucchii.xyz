@@ -68,7 +68,7 @@ function person(lang: Lang): Node {
 			'Discord bots'
 		],
 		email: `mailto:${LINKS.email}`,
-		sameAs: [LINKS.github, LINKS.x, LINKS.tuita]
+		sameAs: [LINKS.github, LINKS.x, LINKS.bluesky, LINKS.tuita]
 	};
 }
 

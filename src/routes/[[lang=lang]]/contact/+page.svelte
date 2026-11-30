@@ -27,6 +27,7 @@
 				<li><a class="yz-link yz-link--muted" href={LINKS.sponsor}>{t.sponsor}</a></li>
 				<li><a class="yz-link yz-link--muted" href={LINKS.tuita}>tuita</a></li>
 				<li><a class="yz-link yz-link--muted" href={LINKS.x}>X (Twitter)</a></li>
+				<li><a class="yz-link yz-link--muted" href={LINKS.bluesky}>Bluesky</a></li>
 			</ul>
 		</div>
 		<TuitaEmbed view="full" title={t.tuitaFrame} height={340} />

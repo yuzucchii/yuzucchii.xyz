@@ -17,6 +17,7 @@ export const LINKS = {
 	duvetSource: 'https://github.com/duvetchat',
 	seyfert: 'https://github.com/tiramisulabs/seyfert',
 	x: 'https://x.com/_yuzucchii',
+	bluesky: 'https://bsky.app/profile/yuzucchii.bsky.social',
 	tuita: 'https://tuita.chiko.dev/@yuzu'
 } as const;
 
